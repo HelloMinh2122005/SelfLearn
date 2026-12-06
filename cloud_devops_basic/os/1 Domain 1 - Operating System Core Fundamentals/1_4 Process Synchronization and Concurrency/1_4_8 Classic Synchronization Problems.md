@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_4 Process Synchronization and Concurrency  
-> **Checklist đối chiếu**: [1_4_8](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_4_8](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -388,3 +388,6 @@ Trong các bài toán thiết kế backend (như Redis/Local in-memory Cache c�
 - [OSTEP Chapter 31: Semaphores (Arpaci-Dusseau)](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf) - Phân tích chi tiết và cài đặt mẫu của bài toán Bounded Buffer, Reader-Writer Lock và Dining Philosophers.
 - [Linux Programmer's Manual - pthreads(7)](https://man7.org/linux/man-pages/man7/pthreads.7.html) - Tổng quan kiến trúc đa luồng POSIX threads trên Linux.
 - [Linux Programmer's Manual - pthread_rwlock_rdlock(3p)](https://man7.org/linux/man-pages/man3/pthread_rwlock_rdlock.3p.html) - Đặc tả kỹ thuật của cơ chế khóa đọc-ghi độc quyền Readers-Writers trên Linux.
+
+---
+👉 **Bài tiếp theo**: [1_5_1 What is Deadlock](<../1_5 Deadlock Deep Dive/1_5_1 What is Deadlock.md>)

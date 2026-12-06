@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_2 Process Management and Anatomy  
 > **Chủ đề**: Vòng đời tiến trình Unix/Linux: Bộ tứ hệ thống fork(), exec(), wait(), exit() và cơ chế Copy-on-Write  
 > **Trạng thái**: Verified (WRITE-CDB-1_2_4, 14-11-2026)  
-> **Checklist đối chiếu**: [1_2_4](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_2_4](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -377,3 +377,6 @@ Trong kỹ thuật phát triển ứng dụng hệ thống và vận hành hạ 
 - [Linux Manual Pages: fork(2)](https://man7.org/linux/man-pages/man2/fork.2.html) - Hướng dẫn chính thức về lời gọi hệ thống `fork`, đặc tả kỹ thuật cơ chế Copy-on-Write (CoW) và quản lý bảng phân trang trong Linux kernel.
 - [Linux Manual Pages: execve(2)](https://man7.org/linux/man-pages/man2/execve.2.html) - Tài liệu kỹ thuật chính thức về giao diện nạp chương trình thực thi, ghi đè không gian bộ nhớ tiến trình và kế thừa bộ mô tả tệp.
 - [Linux Manual Pages: wait(2)](https://man7.org/linux/man-pages/man2/wait.2.html) - Hướng dẫn chuẩn POSIX về các lời gọi hệ thống `wait`, `waitpid` và các macro giải mã trạng thái thoát (`WIFEXITED`, `WEXITSTATUS`).
+
+---
+👉 **Bài tiếp theo**: [1_2_5 Zombie vs Orphan Processes](<./1_2_5 Zombie vs Orphan Processes.md>)

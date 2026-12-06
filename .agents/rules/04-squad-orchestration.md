@@ -2,8 +2,8 @@
 
 Quy tắc này quy định chuẩn giao tiếp, phân chia trách nhiệm và quy trình phối hợp khép kín giữa các tác tử trong biệt đội **SelfLearn Squad**:
 - **Teacher - Orchestrator**: Điều phối viên & Giảng viên trưởng.
-- **Author** (`author`): Viết bản nháp bài học ngay, từ hiểu biết của mình, gắn claim ID cho mọi fact; sau đó chỉ sửa các claim bị verifier đánh trượt. Mỗi bài học hoặc lab một instance mới, chạy song song. Không nghiên cứu trước (từ 20/11/2026, xem mục 2.1 điểm 12).
-- **Verifier** (`verifier`): Mỗi instance kiểm chứng một nhóm ≤ 10 claim trên trang chính thức, nhiều instance chạy song song (xem `05-verification-gates.md`).
+- **Author** (`author`): Viết bài học một lượt từ hiểu biết của mình, gắn claim ID cho mọi fact, chạy kiểm tra cơ học và **tự đóng bài**. Mỗi bài học hoặc lab một instance mới, chạy song song. Không nghiên cứu (từ 20/11/2026, mục 2.1 điểm 12).
+- **Verifier** (`verifier`): **Chỉ chạy khi người học yêu cầu** kiểm chứng hoặc đặt câu hỏi cần nguồn chính thức (từ 05/12/2026, mục 2.1 điểm 14). Mỗi instance kiểm một nhóm ≤ 10 claim trên trang chính thức (xem `05-verification-gates.md` mục 4).
 
 ---
 
@@ -12,12 +12,14 @@ Quy tắc này quy định chuẩn giao tiếp, phân chia trách nhiệm và qu
 | Tác tử | Định Danh | Trách Nhiệm Trọng Tâm | Quyền Ghi File | Quyền Truy Cập Mạng |
 | :--- | :--- | :--- | :---: | :---: |
 | **Teacher - Orchestrator** | `teacher-orchestrator` | **Chỉ giao task, review báo cáo, thiết kế khung sư phạm và truyền đạt cho người học**. Tuyệt đối không search web và không ghi file giáo trình trong mọi trường hợp. | ❌ (Chỉ đọc) | ❌ |
-| **Author** (1 instance / bài hoặc lab) | `author` | **Một bài học, từ nháp đến đóng bài**: viết file `*.md` đủ 7 mục trong một lượt, gắn tag `<!-- ev: C<P>.n -->` cho mọi fact (12–25 claim), chạy kiểm tra nháp, báo cáo ≤ 15 dòng kèm các chunk claim. Sau đó chỉ sửa đúng các câu FAIL / NOT_FOUND, và đóng bài sau PASS (kiểm tra cuối, header, `CHECKLIST.md`). Nhận cả việc nhỏ (pre-flight, sửa README, đóng module). | ✅ (`*.md`) | ❌ (không `search_web`, không `fetch`) |
-| **Verifier** (1 instance / chunk ≤ 10 claim) | `verifier` | **Kiểm chứng độc lập từng claim**: tự tìm và mở trang Tier-1, ghi verify ledger có trích dẫn nguyên văn và kết luận `VERIFIED` / `FAIL` (kèm câu đúng) / `NOT_FOUND`, chạy `evidence.py quotes`. Một instance mỗi bài làm thêm sweep (fact không tag, link, coverage). Không sửa giáo trình. | ✅ (chỉ verify ledger của mình) | ✅ (`search_web`, `evidence.py fetch`) |
+| **Author** (1 instance / bài hoặc lab) | `author` | **Một bài học, từ viết đến đóng bài trong cùng task**: viết file `*.md` đủ 7 mục trong một lượt, gắn tag `<!-- ev: C<P>.n -->` cho mọi fact (12–25 claim), chạy kiểm tra nháp, kiểm link `--online`, đặt header `Đã viết`, tick `CHECKLIST.md` nếu contract có, báo cáo ≤ 15 dòng. Chỉ sửa câu FAIL / NOT_FOUND khi có kiểm chứng theo yêu cầu. Nhận cả việc nhỏ (pre-flight, sửa README, đóng module). | ✅ (`*.md`) | ❌ (không `search_web`, không `fetch`) |
+| **Verifier** (1 instance / chunk ≤ 10 claim, **chỉ khi người học yêu cầu**) | `verifier` | **Kiểm chứng độc lập từng claim**: tự tìm và mở trang Tier-1, ghi verify ledger có trích dẫn nguyên văn và kết luận `VERIFIED` / `FAIL` (kèm câu đúng) / `NOT_FOUND`, chạy `evidence.py quotes`. Một instance mỗi bài làm thêm sweep (fact không tag, link, coverage). Không sửa giáo trình. | ✅ (chỉ verify ledger của mình) | ✅ (`search_web`, `evidence.py fetch`) |
 
 ---
 
-## 2. Luồng Phối Hợp (Write-First Delivery Pipeline)
+## 2. Luồng Phối Hợp (Delivery Pipeline)
+
+> **Từ 05/12/2026**: luồng mặc định chỉ gồm bước 1, 2 và 5 (Author tự đóng bài ngay sau G1). Bước 3 và 4 chỉ chạy khi người học yêu cầu kiểm chứng hoặc đặt câu hỏi cần nguồn (`05-verification-gates.md` mục 4). Các bước dưới đây mô tả luồng đầy đủ khi có kiểm chứng.
 
 $$\text{Learner} \rightarrow \text{Teacher} \xrightarrow{\text{Contract}} \text{Author} \times N \xrightarrow{\text{Draft + chunks}} \text{Verifier} \times K \xrightarrow{\text{FAIL ids}} \text{Author fix} \xrightarrow{} \text{Re-check} \xrightarrow{\text{PASS}} \text{Close} \rightarrow \text{Learner}$$
 
@@ -82,6 +84,8 @@ Vì vậy bổ sung:
     | **Tổng từ lúc yêu cầu đến khi kiểm chứng xong** | **~12,7 phút** | |
 
     Nghiên cứu trước khi viết là bước dài nhất trên đường găng, chạy tuần tự trong một agent, trong khi verifier lại mở cùng các trang đó. Mô hình mới: Author viết ngay (không `search_web`), verifier làm phần nghiên cứu **sau khi viết, song song theo chunk ≤ 10 claim**, và chỉ các câu FAIL quay lại Author. Kỳ vọng: đường găng còn khoảng viết + một chunk verifier + (nếu có) một vòng sửa ngắn. Rủi ro đã biết: bản nháp từ trí nhớ sai nhiều hơn với tính năng mới (Helm 4, CLI đổi gần đây), làm tăng số vòng sửa. **Chưa có số đo**; RUN đầu tiên theo mô hình này là mốc so sánh. Cần ghi: thời gian thực từng pha, tỷ lệ claim FAIL/NOT_FOUND ở G2, số vòng G3-G4, token mỗi bài (6_5 là ~10,8M, RUN 8830302d là 3,7M). Nếu tỷ lệ FAIL ở G2 vượt khoảng 30% claim, cân nhắc cho Author tra cứu có giới hạn các claim phụ thuộc phiên bản.
+
+14. **Kiểm chứng theo yêu cầu** (05/12/2026). Người học quyết định bỏ verifier khỏi luồng tạo và sửa bài để tiết kiệm chi phí: phần lớn bài học không cần kiểm lại từng claim, trong khi verifier và các vòng sửa-kiểm lại chiếm phần lớn thời gian và token của một run. Luồng mặc định: Author viết, kiểm tra cơ học (`evidence.py lesson` draft mode, `check_curriculum.py --online --only`), đặt header `Đã viết`, tick checklist, báo cáo kèm danh sách claim chưa chắc. Verifier chỉ chạy khi người học yêu cầu (kiểm chứng bài/module/run, hoặc hỏi về một fact). Claim tag vẫn bắt buộc để kiểm chứng được bất cứ lúc nào. Teacher không theo đuổi trạng thái bài cũ trừ khi người học yêu cầu.
 
 13. **Patch cho bài đã có** (21/11/2026). RUN `40d9f976`: người học nhờ "update giải thích này vào file" bài 6_5_7. Teacher giao contract viết bài mới. Draft check liệt kê mọi dòng chưa tag của bài cũ, nên Author viết lại 98 dòng và gắn 19 claim. Sau đó 3 verifier chạy (một verifier ~76 call cho 9 claim). Tổng **~24 phút, 12,8M token**, trong khi đoạn giải thích chỉ thành một gạch đầu dòng. Bổ sung: Teacher phân loại yêu cầu trước (hỏi đáp / patch / bài mới); patch dùng `MODE: patch` và `evidence.py lesson --base <bản sao trước khi sửa>`, chỉ xét dòng mới; một verifier chỉ kiểm claim mới; verifier dừng ở giới hạn call và trả `INCOMPLETE`. Mục tiêu cho một patch: dưới 5 phút.
 

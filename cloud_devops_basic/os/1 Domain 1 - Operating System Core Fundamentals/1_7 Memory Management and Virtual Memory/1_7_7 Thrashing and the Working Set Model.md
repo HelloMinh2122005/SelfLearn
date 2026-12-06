@@ -281,3 +281,6 @@ echo -1000 | sudo tee /proc/$(pgrep -o sshd)/oom_score_adj
 - [Linux Kernel Documentation: Memory Allocation Tunables & Swappiness](https://docs.kernel.org/admin-guide/sysctl/vm.html) - Tài liệu kỹ thuật chính thức của Linux Kernel về các tham số điều phối bộ nhớ ảo `vm.swappiness`, `vm.max_map_count`, `vm.overcommit_memory`.
 - [Linux Kernel Documentation: Pressure Stall Information (PSI)](https://docs.kernel.org/accounting/psi.html) - Đặc tả kỹ thuật chính thức về hệ thống giám sát áp lực tài nguyên CPU, Memory, I/O của nhân Linux.
 - [Linux Programmer's Manual: vmstat(8)](https://man7.org/linux/man-pages/man8/vmstat.8.html) - Cẩm nang phân tích các cột chỉ số thống kê bộ nhớ ảo và nhận diện thắt cổ chai hệ thống.
+
+---
+👉 **Bài tiếp theo**: [OS Roadmap (Hoàn thành phần OS)](<../../README.md>)

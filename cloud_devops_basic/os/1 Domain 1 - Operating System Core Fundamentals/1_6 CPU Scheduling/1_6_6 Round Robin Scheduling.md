@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_6 CPU Scheduling  
-> **Checklist đối chiếu**: [1_6_6](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_6_6](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -424,3 +424,6 @@ head -n 20 /proc/$!/sched
 - [Linux Programmer's Manual - sched_setscheduler(2)](https://man7.org/linux/man-pages/man2/sched_setscheduler.2.html) - Đặc tả kỹ thuật các chính sách lập lịch POSIX và `SCHED_RR` trong nhân Linux.
 - [Linux Programmer's Manual - chrt(1)](https://man7.org/linux/man-pages/man1/chrt.1.html) - Hướng dẫn công cụ dòng lệnh thao tác thuộc tính thời gian thực của tiến trình.
 - [Linux Kernel Documentation - CFS Scheduler](https://docs.kernel.org/scheduler/sched-design-CFS.html) - Tài liệu chính thức về kiến trúc lập lịch Completely Fair Scheduler trong Linux.
+
+---
+👉 **Bài tiếp theo**: [1_6_7 Multilevel Feedback Queue](<./1_6_7 Multilevel Feedback Queue.md>)

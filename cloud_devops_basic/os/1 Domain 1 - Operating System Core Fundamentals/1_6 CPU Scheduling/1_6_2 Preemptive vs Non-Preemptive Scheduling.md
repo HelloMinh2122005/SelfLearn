@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_6 CPU Scheduling  
-> **Checklist đối chiếu**: [1_6_2](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_6_2](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -272,3 +272,6 @@ Linux 6.8.0 (ubuntu)    11/14/2026      _x86_64_        (4 CPU)
 - [OSTEP Chapter 7: Scheduling: Introduction](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) - Phân biệt bản chất điều phối Cooperative vs Preemptive và các chính sách lập lịch.
 - [Linux Programmer's Manual - sched_yield(2)](https://man7.org/linux/man-pages/man2/sched_yield.2.html) - Đặc tả kỹ thuật lời gọi hệ thống tự nguyện nhường CPU chuẩn POSIX.
 - [Linux Kernel Documentation - Kernel Preemption (CONFIG_PREEMPT)](https://docs.kernel.org/kernel-hacking/hacking.html) - Cơ chế chiếm dụng mã nhân hệ điều hành Linux.
+
+---
+👉 **Bài tiếp theo**: [1_6_3 First-Come, First-Served Scheduling](<./1_6_3 First-Come First-Served Scheduling.md>)

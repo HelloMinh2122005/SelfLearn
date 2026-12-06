@@ -343,3 +343,6 @@ VmFlags: rd ex mr mw me dw
 - [Intel 64 and IA-32 Architectures Software Developer's Manual (Volume 3A: System Programming Guide, Chapter 4: Paging)](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html) - Đặc tả kỹ thuật phần cứng chính thức của Intel về các chế độ phân trang 32-bit, PAE, 4-Level Paging (PML4) và định dạng chi tiết từng bit của Page Table Entry (PTE).
 - [Linux Kernel Documentation: Transparent Hugepage Support](https://docs.kernel.org/admin-guide/mm/transhuge.html) - Tài liệu hướng dẫn chính thức của Linux Kernel về cơ chế quản trị và cấu hình Trang Siêu Lớn (Huge Pages / THP).
 - [Linux Programmer's Manual: proc(5) - /proc/[pid]/smaps](https://man7.org/linux/man-pages/man5/proc.5.html) - Cẩm nang phân tích chi tiết các trường thông số tiêu thụ bộ nhớ và kích thước trang qua hệ thống tập tin ảo `/proc`.
+
+---
+👉 **Bài tiếp theo**: [1_7_4 Translation Lookaside Buffer](<./1_7_4 Translation Lookaside Buffer.md>)

@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_7 Memory Management and Virtual Memory  
-> **Checklist đối chiếu**: [1_7_4](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_7_4](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -290,3 +290,6 @@ Khi một luồng trên Core 0 thay đổi quyền truy cập hoặc giải phó
 - [Intel 64 and IA-32 Architectures Software Developer's Manual (Vol 3A - System Programming Guide)](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html) - Đặc tả chi tiết thanh ghi điều khiển CR3, CR4.PCIDE và kiến trúc phân trang phần cứng 4 tầng/5 tầng của Intel.
 - [Linux Kernel Documentation - x86_64 Virtual Memory Layout](https://docs.kernel.org/arch/x86/x86_64/mm.html) - Cấu trúc phân trang 4 tầng (48-bit) và 5 tầng (57-bit LA57) trong nhân hệ điều hành Linux.
 - [Linux Kernel Documentation - Speculative Execution Side Effect Mitigations (KPTI & PCID)](https://docs.kernel.org/admin-guide/hw-vuln/spectre.html) - Cơ chế KPTI và vai trò của PCID trong việc tối ưu hóa hiệu năng TLB.
+
+---
+👉 **Bài tiếp theo**: [1_7_5 Virtual Memory and Demand Paging](<./1_7_5 Virtual Memory and Demand Paging.md>)

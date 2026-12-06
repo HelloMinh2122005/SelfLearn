@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_4 Process Synchronization and Concurrency  
 > **Chủ đề**: Các cơ chế đồng bộ phần cứng (Hardware Synchronization Primitives): Test-and-Set, Compare-and-Swap (CAS), và Rào cản bộ nhớ (Memory Barriers)  
 > **Trạng thái**: Draft (WRITE-CDB-1_4_3, 14-11-2026)  
-> **Checklist đối chiếu**: [1_4_3](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_4_3](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -412,3 +412,6 @@ Trong thiết kế hệ thống tính toán hiệu năng cao (*High-Frequency Tr
 - [Linux Kernel Documentation: Memory Barriers](https://docs.kernel.org/core-api/wrappers/memory-barriers.html) - Tài liệu kỹ thuật chính thức từ Linux Kernel Documentation, giải thích tường tận về CPU Out-of-Order Execution, Store Buffers, Compiler Barriers (`barrier()`) và Hardware Memory Fences (`smp_mb()`).
 - [Linux Manual Pages: pthreads(7)](https://man7.org/linux/man-pages/man7/pthreads.7.html) - Đặc tả chuẩn POSIX Threads về các yêu cầu đồng bộ hóa bộ nhớ giữa các luồng.
 - [Microsoft Learn: User Mode and Kernel Mode](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode) - Tài liệu kiến trúc phân tầng đặc quyền thực thi phần cứng CPU giữa User Mode và Kernel Mode từ Microsoft Learn.
+
+---
+👉 **Bài tiếp theo**: [1_4_4 Mutex Locks](<./1_4_4 Mutex Locks.md>)

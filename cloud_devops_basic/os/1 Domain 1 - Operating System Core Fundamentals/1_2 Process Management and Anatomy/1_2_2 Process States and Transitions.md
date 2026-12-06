@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_2 Process Management and Anatomy  
 > **Chủ đề**: Vòng đời tiến trình: Mô hình 5 trạng thái, cơ chế chuyển dịch và nhận diện trạng thái trên Linux  
 > **Trạng thái**: Verified (WRITE-CDB-1_2_2, 14-11-2026)  
-> **Checklist đối chiếu**: [1_2_2](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_2_2](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -309,3 +309,6 @@ Trong quản trị hạ tầng máy chủ Linux và vận hành ứng dụng Clo
 - [OSTEP Chapter 4: Processes](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) - Giáo trình chuẩn mực *Operating Systems: Three Easy Pieces* (Remzi H. Arpaci-Dusseau & Andrea C. Arpaci-Dusseau), phân tích chuyên sâu về vòng đời tiến trình, mô hình ba trạng thái Running - Ready - Blocked và cơ chế chuyển đổi ngữ cảnh.
 - [Linux Manual Pages: ps(1)](https://man7.org/linux/man-pages/man1/ps.1.html) - Hướng dẫn chính thức về tiện ích dòng lệnh `ps`, bảng mã hóa các trạng thái tiến trình tiêu chuẩn (Process State Codes: `R`, `S`, `D`, `Z`, `T`) và các cờ bổ trợ định dạng BSD (`<`, `N`, `s`, `l`, `+`).
 - [Linux Manual Pages: proc_pid_status(5)](https://man7.org/linux/man-pages/man5/proc_pid_status.5.html) - Đặc tả kỹ thuật tập tin ảo `/proc/[pid]/status`, định nghĩa trường trạng thái `State:` với các nhãn tường minh trong hạt nhân Linux.
+
+---
+👉 **Bài tiếp theo**: [1_2_3 Process Control Block](<./1_2_3 Process Control Block.md>)

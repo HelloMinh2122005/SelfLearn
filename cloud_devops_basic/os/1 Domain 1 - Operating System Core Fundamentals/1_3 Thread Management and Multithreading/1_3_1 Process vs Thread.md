@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_3 Thread Management and Multithreading  
 > **Chủ đề**: So sánh chuyên sâu Tiến trình (Process) và Luồng (Thread): Phân định không gian chia sẻ tài nguyên và trạng thái riêng tư của luồng thực thi  
 > **Trạng thái**: Draft (WRITE-CDB-1_3_1, 14-11-2026)  
-> **Checklist đối chiếu**: [1_3_1](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_3_1](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -505,3 +505,6 @@ Trong môi trường triển khai Cloud và Microservices quy mô lớn, việc 
 - [Linux Manual Pages: gettid(2)](https://man7.org/linux/man-pages/man2/gettid.2.html) - Đặc tả kỹ thuật syscall `gettid`, giải thích sự khác biệt giữa Kernel Thread ID (TID) và POSIX Thread Group ID (TGID / PID).
 - [Linux Manual Pages: proc_pid_task(5)](https://man7.org/linux/man-pages/man5/proc_pid_task.5.html) - Tài liệu hệ thống tệp ảo `/proc/[pid]/task`, mô tả cách Linux Kernel hiển thị từng luồng thực thi như một thư mục con chứa metadata điều phối.
 - [Microsoft Learn: User Mode and Kernel Mode](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode) - Tài liệu kiến trúc phân tầng đặc quyền thực thi phần cứng CPU từ Microsoft Learn.
+
+---
+👉 **Bài tiếp theo**: [1_3_2 Concurrency vs Parallelism](<./1_3_2 Concurrency vs Parallelism.md>)

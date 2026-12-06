@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_5 Deadlock Deep Dive  
-> **Checklist đối chiếu**: [1_5_2](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_5_2](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -352,3 +352,6 @@ Trong các ứng dụng backend kết nối PostgreSQL hoặc MySQL InnoDB:
 - [OSTEP Chapter 32: Concurrency Bugs (Arpaci-Dusseau)](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf) - Phân tích chi tiết lỗi Deadlock, 4 điều kiện Coffman và các giải pháp thực tế trong hệ điều hành.
 - [Linux Programmer's Manual - pthreads(7)](https://man7.org/linux/man-pages/man7/pthreads.7.html) - Tổng quan thư viện luồng chuẩn POSIX threads trên Linux.
 - [Linux Programmer's Manual - pthread_mutex_lock(3p)](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html) - Đặc tả kỹ thuật hàm khóa mutex loại trừ tương hỗ POSIX.
+
+---
+👉 **Bài tiếp theo**: [1_5_3 Resource Allocation Graph](<./1_5_3 Resource Allocation Graph.md>)

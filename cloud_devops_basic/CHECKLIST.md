@@ -11,12 +11,12 @@
 
 | Domain | Focus Topics | Total Items | Completed | Progress |
 | :--- | :--- | :---: | :---: | :---: |
-| **Domain 1: Operating System Core Fundamentals** | Dual Mode, Syscalls, Processes, Threads, Concurrency, Deadlock, CPU Scheduling, Virtual Memory, File Systems | 45 items | `[ ] 35 / 45` | `78%` |
+| **Domain 1: Operating System Core Fundamentals** | Dual Mode, Syscalls, Processes, Threads, Concurrency, Deadlock, CPU Scheduling, Virtual Memory | 42 items | `[ ] 35 / 42` | `83%` |
 | **Domain 2: Computer Networking Core Fundamentals** | OSI 7 Layers, TCP/IP Stack, MAC, Ethernet, ARP, IPv4/IPv6, Subnetting, TCP/UDP, **Forward & Reverse Proxies**, DNS, DHCP, VLANs, Routing, NAT, MTU, L4/L7 Load Balancing, TLS, SSH, Firewalls, VPNs | 43 items | `[ ] 14 / 43` | `33%` |
-| **Domain 3: OS Realization & Diagnostics: Linux** | Shell & FHS, Packages, Users & Permissions, `sudo`, `sshd`, `task_struct`, `clone()`, CFS/EEVDF, Signals & IPC, `/proc` & OOM, VFS & Mounts, Boot & systemd, journald, cron/timers, cgroups v2 & Namespaces, Diagnostic CLI | 32 items | `[ ] 0 / 32` | `0%` |
+| **Domain 3: OS Realization & Diagnostics: Linux** | Shell & FHS, Packages, Users & Permissions, `sudo`, `sshd`, `task_struct`, `clone()`, CFS/EEVDF, Signals & IPC, `/proc` & OOM, VFS & Mounts, Boot & systemd, journald, cron/timers, cgroups v2 & Namespaces, Bash scripting, rsync & offline repos, ACLs, PAM/SSSD, capabilities, page cache & THP, VFS/inodes (from old 1.8), quotas, udev, GRUB/initramfs, kernel modules & sysctl, rescue mode, PSI/sar, perf & eBPF, kdump, Diagnostic CLI | 48 items | `[ ] 6 / 48` | `13%` |
 | **Domain 4: OS Realization & Diagnostics: Windows** | NT Architecture & Boot, PowerShell, `EPROCESS`/`ETHREAD`, Handles, Thread Priorities, Working Set vs Commit, NTFS & Volumes, SIDs/Tokens/UAC, Services, Registry, Task Scheduler, Event Logs, Sysinternals | 22 items | `[ ] 0 / 22` | `0%` |
 | **Domain 5: Wire-Level Network Inspection & Diagnostics** | Frame/Packet Analysis, TCP Handshake/Reset tracing, `ping`, `traceroute`, `arp`, `netstat`/`ss`, `tcpdump`, `curl`, `openssl s_client`, firewall & conntrack state | 12 items | `[ ] 0 / 12` | `0%` |
-| **TOTAL** | **Core Systems & Networking Engineering Knowledge Base** | **154 items** | `[ ] 49 / 154` | **`32%`** |
+| **TOTAL** | **Core Systems & Networking Engineering Knowledge Base** | **167 items** | `[ ] 55 / 167` | **`33%`** |
 
 ---
 
@@ -35,7 +35,7 @@ flowchart TD
 
 ---
 
-### Domain 1: Operating System Core Fundamentals (45 Items)
+### Domain 1: Operating System Core Fundamentals (42 Items)
 
 #### 1.1 OS Architecture & Hardware Privilege Modes
 - [x] **1_1_1 The Role of an Operating System**: Resource management (CPU, memory, I/O devices) and hardware abstraction; preventing user programs from destabilizing the machine.
@@ -130,10 +130,7 @@ flowchart TD
   - **Clock / Second-Chance Algorithm**: Hardware reference bit approximation of LRU.
 - [ ] **1_7_7 Thrashing & The Working Set Model**: When a process lacks sufficient frames, leading to continuous page faulting and disk I/O thrashing; the Working Set parameter $\Delta$.
 
-#### 1.8 Storage & File Systems
-- [ ] **1_8_1 File Systems & Inode Architecture**: Superblocks, Inodes (metadata, permissions, direct block pointers, single/double/triple indirect block pointers), Directory entry tables (`dentry`).
-- [ ] **1_8_2 File Allocation Methods**: Contiguous allocation vs Linked list allocation vs Indexed allocation.
-- [ ] **1_8_3 Disk Scheduling Algorithms**: First-Come First-Served (FCFS), Shortest Seek Time First (SSTF), SCAN (Elevator Algorithm), and C-SCAN (Circular SCAN).
+> **1.8 Storage & File Systems** (3 mục cũ: 1_8_1, 1_8_2, 1_8_3) đã gộp vào Domain 3 ngày 05-12-2026: inode và các phương pháp cấp phát → [`3_6_1`](#36-virtual-filesystem-and-storage-internals); disk scheduling → I/O scheduler thực tế của Linux trong track infra (`10_1_1`).
 
 ---
 
@@ -348,25 +345,33 @@ flowchart TD
 
 ---
 
-### Domain 3: Operating System Realization: Linux Deep Dive (32 Items)
+### Domain 3: Operating System Realization: Linux Deep Dive (48 Items)
+
+> **Gộp OS + Linux (05-12-2026)**: Domain 3 là phần "thực chiến" của Domain 1. Mỗi bài Linux liên kết ngược về bài lý thuyết OS tương ứng. Mục 1.8 (Storage & File Systems) cũ đã chuyển vào `3_6_1`; disk scheduling chuyển thành I/O scheduler của Linux trong track infra (`10_1_1`). Lộ trình gộp: [linux/README.md](./linux/README.md#lộ-trình-gộp-os--linux-ôn-phỏng-vấn).
 
 #### 3.1 Linux Command-Line Foundations, Filesystem Hierarchy and Packages
 - [ ] **3_1_1 Filesystem Hierarchy Standard & "Everything is a File"**: FHS 3.0 directory roles (`/etc`, `/var`, `/home`, `/tmp`, `/usr`, `/opt`, `/boot`, `/dev`, `/run`); `/proc` and `/sys` as kernel-generated virtual filesystems; file types shown by `ls -l` (`-`, `d`, `l`, `c`, `b`, `p`, `s`).
-- [ ] **3_1_2 Shell Fundamentals: Pipes, Redirection & Exit Codes**: Bash standard streams; redirection (`>`, `>>`, `<`, `2>`, `2>&1`); pipelines and `set -o pipefail`; exit status `$?`, `&&` / `||`; variables, `export`, `PATH`; quoting; shebang and `chmod +x`.
-- [ ] **3_1_3 Text Search & Processing (`find`, `grep`, `sed`, `awk`)**: Finding files by name, type, size and time; searching text with `grep`; stream editing with `sed`; field processing with `awk`; composing `sort`, `uniq -c`, `tail -f`, `wc`, `cut`, `xargs` for log analysis.
-- [ ] **3_1_4 Software Package Management (`apt` & `dnf`)**: `apt`/`dpkg` (Debian/Ubuntu) vs `dnf`/`rpm` (RHEL/Fedora); repositories and GPG signing keys; install, remove, update, search; finding which package owns a file (`dpkg -S`, `rpm -qf`).
+- [ ] **3_1_2 Shell Fundamentals: Pipes, Redirection, Exit Codes & Job Control**: Bash standard streams; redirection (`>`, `>>`, `<`, `2>`, `2>&1`); pipelines and `set -o pipefail`; exit status `$?`, `&&` / `||`; variables, `export`, `PATH`; quoting; shebang and `chmod +x`; login vs non-login shells (`.bash_profile` vs `.bashrc`); job control (`&`, `jobs`, `fg`, `bg`), `nohup`, and keeping long jobs alive with `tmux`.
+- [ ] **3_1_3 Text Search & Processing (`find`, `grep`, `sed`, `awk`)**: Finding files by name, type, size and time; searching text with `grep`; basic vs extended regular expressions; stream editing with `sed`; field processing with `awk`; composing `sort`, `uniq -c`, `tail -f`, `wc`, `cut`, `xargs` for log analysis.
+- [ ] **3_1_4 Software Package Management (`apt` & `dnf`)**: `apt`/`dpkg` (Debian/Ubuntu) vs `dnf`/`rpm` (RHEL/Fedora); repositories and GPG signing keys; install, remove, update, search; finding which package owns a file (`dpkg -S`, `rpm -qf`); package history and rollback.
+- [ ] **3_1_5 Bash Scripting for Automation**: Variables and quoting rules, `[[ ]]` tests, `case`, loops, functions and `local`, arrays, argument parsing with `getopts`, strict mode (`set -euo pipefail`) and its pitfalls, `trap` for cleanup, meaningful exit codes, idempotent scripts, logging, and linting with `shellcheck`.
+- [ ] **3_1_6 Archiving, Compression & Data Transfer**: `tar` with gzip/xz/zstd; `rsync` (archive mode, `--delete`, `--partial`, resuming, bandwidth limits, over SSH); `scp` vs `sftp`; verifying large transfers with checksums (`sha256sum`); `dd` and its dangers.
+- [ ] **3_1_7 Package Repositories, Mirrors & Offline Installs**: Repository definition files; local mirrors and building a repository (`reposync`, `createrepo_c`, Debian mirror options); version locking/holding (`dnf versionlock`, `apt-mark hold`); installing in an air-gapped network; applying security updates only.
 
 #### 3.2 Users, Permissions and Remote Access
 - [ ] **3_2_1 Users, Groups & Linux Identity**: UID/GID, root (UID 0), real vs effective IDs; `/etc/passwd`, `/etc/shadow`, `/etc/group`; primary vs supplementary groups; `id`, `useradd`, `usermod -aG`, `passwd`.
 - [ ] **3_2_2 File Permissions, Ownership & `umask`**: `rwx` for user/group/other and its meaning on directories; octal vs symbolic `chmod`; `chown`, `chgrp`; how `umask` shapes the mode of new files and directories.
 - [ ] **3_2_3 Special Permission Bits & `sudo`**: setuid (`4000`), setgid (`2000`), sticky bit (`1000`) and how `ls -l` shows them; auditing setuid binaries; `sudo`, `/etc/sudoers`, `/etc/sudoers.d/`, `visudo`, `sudo -l`; least privilege.
 - [ ] **3_2_4 Remote Access with OpenSSH (Server Administration)**: `sshd` and `/etc/ssh/sshd_config` (`PermitRootLogin`, `PasswordAuthentication`, `PubkeyAuthentication`, `AllowUsers`); `sshd -t`; key-based login with `ssh-keygen` and `~/.ssh/authorized_keys`; `StrictModes` and file permissions; host keys. (Protocol internals: see 2_7_5.)
+- [ ] **3_2_5 POSIX ACLs & Shared Directories**: `getfacl`/`setfacl`, the ACL mask, default ACLs on directories; shared team directories with setgid + default ACLs; ACL support across filesystems and over NFS.
+- [ ] **3_2_6 PAM, NSS & Centralized Identity with SSSD**: PAM stacks (`auth`, `account`, `password`, `session`) and control flags; `/etc/nsswitch.conf` and `getent`; SSSD as a client for LDAP, FreeIPA or Active Directory; `authselect` on RHEL; account lockout (`faillock`); creating home directories at first login.
+- [ ] **3_2_7 Linux Capabilities**: How capabilities split root's power (`capabilities(7)`); process capability sets; `getcap`/`setcap`, `capsh`; systemd `CapabilityBoundingSet=` and `AmbientCapabilities=`; why containers drop capabilities (link 6_1_7).
 
 #### 3.3 Process and Thread Implementation in the Linux Kernel
 - [ ] **3_3_1 Linux Process Representation (`task_struct`)**: How the Linux kernel represents both processes and threads in `/usr/src/linux/include/linux/sched.h`.
 - [ ] **3_3_2 Linux Thread Implementation (`clone` & NPTL)**: How `pthread_create()` invokes the `clone()` system call with shared memory flags (`CLONE_VM`, `CLONE_FS`, `CLONE_FILES`, `CLONE_SIGHAND`).
 - [ ] **3_3_3 Linux Process States in Practice**: Decoding output of `ps` / `top`: `R` (Running), `S` (Interruptible Sleep), `D` (Uninterruptible Sleep - blocked on disk/NFS I/O), `Z` (Zombie), `T` (Stopped).
-- [ ] **3_3_4 Linux Completely Fair Scheduler (CFS) Mechanics**: The concept of virtual runtime (`vruntime`) tracked inside red-black trees; process nice values (`-20` to `+19`).
+- [ ] **3_3_4 Linux CPU Scheduler (CFS/EEVDF) & Priorities**: Virtual runtime (`vruntime`) and the fair scheduler's data structures; the move to EEVDF; nice values (`-20` to `+19`), `renice`; real-time policies (`chrt`); I/O priority (`ionice`).
 
 #### 3.4 Linux Signals and Inter-Process Communication
 - [ ] **3_4_1 Linux Signals in Detail**: Asynchronous notifications; `SIGINT` (Ctrl+C, 2), `SIGQUIT` (3), `SIGKILL` (9, non-catchable), `SIGTERM` (15, graceful stop), `SIGCHLD` (17), `SIGHUP` (1, reload config).
@@ -375,17 +380,24 @@ flowchart TD
 #### 3.5 Linux Virtual Memory and the proc Subsystem
 - [ ] **3_5_1 Virtual Memory in `/proc`**: Reading memory statistics through `/proc/meminfo` (MemTotal, MemFree, MemAvailable, Buffers, Cached, SwapCached); inspecting per-process mappings via `/proc/[pid]/maps` and `/proc/[pid]/smaps`.
 - [ ] **3_5_2 Swap, Swappiness & the OOM Killer**: Swap partitions vs swap files (`swapon --show`); `vm.swappiness`; memory overcommit (`vm.overcommit_memory`); how the OOM killer chooses a victim (`oom_score`, `/proc/[pid]/oom_score_adj`) and where OOM kills are logged.
+- [ ] **3_5_3 Page Cache Writeback, Huge Pages & NUMA**: Dirty pages and writeback (`vm.dirty_ratio`, `vm.dirty_background_ratio`); `drop_caches` and why not to use it routinely; Transparent Huge Pages modes and why some databases want them off; NUMA balancing and `numastat`. (Theory: 1_7_4, 1_7_5.)
 
 #### 3.6 Virtual Filesystem and Storage Internals
-- [ ] **3_6_1 Virtual Filesystem (VFS) in Linux**: VFS abstraction layer; Ext4 filesystem layout (Superblock, Inode tables, Data blocks, Journal); hard links vs soft/symbolic links.
-- [ ] **3_6_2 Linux File Descriptors & Limits**: Standard streams: stdin (0), stdout (1), stderr (2); inspecting open handles via `/proc/[pid]/fd/` and managing limits via `ulimit -n` and `/proc/sys/fs/file-max`.
-- [ ] **3_6_3 Block Devices, Mounting & `/etc/fstab`**: `lsblk`, `blkid`; GPT vs MBR partitions; `mkfs`; `mount`, `umount`, `findmnt`; `/etc/fstab` fields, `UUID=`, `nofail`, and testing with `mount -a`.
+- [x] **3_6_1 Virtual Filesystem, Inodes & Ext4 Layout**: VFS abstraction layer and the dentry/inode caches; superblock, inode tables, data blocks and journal; classic direct/indirect block pointers vs ext4 extents; contiguous, linked and indexed allocation as background (absorbs the former 1_8_1 and 1_8_2); hard links vs soft/symbolic links.
+- [x] **3_6_2 Linux File Descriptors & Limits**: Standard streams: stdin (0), stdout (1), stderr (2); inspecting open handles via `/proc/[pid]/fd/` and managing limits via `ulimit -n` and `/proc/sys/fs/file-max`.
+- [x] **3_6_3 Block Devices, Mounting & `/etc/fstab`**: `lsblk`, `blkid`; GPT vs MBR partitions; `mkfs`; `mount`, `umount`, `findmnt`; `/etc/fstab` fields, `UUID=`, `nofail`, and testing with `mount -a`.
+- [x] **3_6_4 Special Mounts: tmpfs, Bind Mounts, Loop Devices & autofs**: `tmpfs`; bind mounts; mount propagation (shared, private, slave) and why containers care; loop devices; on-demand NFS mounts with autofs or systemd `.automount` units.
+- [x] **3_6_5 Disk Quotas**: User and group quotas on ext4; XFS user, group and project quotas (`xfs_quota`); soft vs hard limits and grace periods; reporting (`repquota`); quotas on shared project storage.
+- [x] **3_6_6 Devices, sysfs & udev**: How `/dev` is populated (devtmpfs + udev); udev rules (match keys, `SYMLINK`, `ENV`, `RUN`); `udevadm info`, `monitor`, `trigger`; persistent names for disks (`/dev/disk/by-*`) and predictable network interface names; reading device attributes in `/sys`.
 
 #### 3.7 Boot Process, systemd and Logging
 - [ ] **3_7_1 Linux Boot Process: Firmware to PID 1**: UEFI/BIOS → bootloader (GRUB 2) → kernel + initramfs → root filesystem → PID 1 (systemd) → default target; `/proc/cmdline`, `systemd-analyze blame`.
-- [ ] **3_7_2 systemd Units & `systemctl`**: Unit types; unit file sections (`[Unit]`, `[Service]`, `[Install]`); vendor files vs `/etc/systemd/system` overrides and drop-ins; `start` vs `enable`; `daemon-reload`; stop sequence (`SIGTERM` then `SIGKILL`).
-- [ ] **3_7_3 Logging with journald & `journalctl`**: Structured journal; filtering by unit, boot, priority, time and kernel (`-u`, `-b`, `-p`, `--since`, `-k`, `-f`); persistent vs volatile storage; `/var/log` text logs and `logrotate`.
+- [ ] **3_7_2 systemd Units & `systemctl`**: Unit types; unit file sections (`[Unit]`, `[Service]`, `[Install]`); vendor files vs `/etc/systemd/system` overrides and drop-ins; `start` vs `enable`; `daemon-reload`; targets; stop sequence (`SIGTERM` then `SIGKILL`); restart policies.
+- [ ] **3_7_3 Logging with journald, rsyslog & logrotate**: Structured journal; filtering by unit, boot, priority, time and kernel (`-u`, `-b`, `-p`, `--since`, `-k`, `-f`); persistent vs volatile storage; `/var/log` text logs; forwarding logs to a central server with rsyslog; `logrotate`.
 - [ ] **3_7_4 Scheduled Jobs: cron & systemd Timers**: crontab five-field syntax, user vs system crontabs, cron's minimal environment; systemd `.timer` units (`OnCalendar=`, `Persistent=`), `systemctl list-timers`.
+- [ ] **3_7_5 GRUB, Kernel Command Line & initramfs**: How GRUB 2 configuration is generated (`grub2-mkconfig` / `update-grub`, `grubby` and Boot Loader Spec entries on RHEL); adding kernel parameters persistently; choosing the default kernel; rebuilding the initramfs (`dracut`, `update-initramfs`) and when it is required (storage drivers, md RAID, LUKS).
+- [ ] **3_7_6 Kernel Modules, sysctl & Kernel Updates**: `lsmod`, `modinfo`, `modprobe`; module options and blacklisting in `/etc/modprobe.d/`; `/etc/modules-load.d/`; DKMS for out-of-tree modules (ZFS, GPU drivers); `sysctl` and `/etc/sysctl.d/`; installing a new kernel, keeping old ones, rolling back.
+- [ ] **3_7_7 Rescue Mode & Boot Troubleshooting**: `rescue.target` vs `emergency.target`; selecting a target on the kernel command line; the initramfs/dracut shell; resetting a lost root password; SELinux relabel after offline changes; recovering from a broken `/etc/fstab`; booting install media and using `chroot` to repair.
 
 #### 3.8 Resource Control with cgroups and Namespaces
 - [ ] **3_8_1 Control Groups v2 (cgroups)**: Unified hierarchy at `/sys/fs/cgroup`; controllers (`cpu`, `memory`, `io`, `pids`); `memory.max`, `memory.events`, `cpu.max`, `cpu.weight`, `pids.max`; systemd slices, `systemd-cgls`, `systemd-cgtop`, `MemoryMax=`, `CPUQuota=`.
@@ -411,10 +423,23 @@ flowchart TD
   - Finding which process is holding a port: `lsof -i :80` or `lsof -i TCP`.
 - [ ] **3_9_6 Linux Kernel Hardware Ring Buffer (`dmesg`)**:
   - Reading kernel events, boot logs, and hardware device discovery via `dmesg -T`.
-- [ ] **3_9_7 Linux Troubleshooting Scenarios**:
-  - High load average with idle CPU (`D` state, I/O wait).
+- [ ] **3_9_7 CPU Load, Pressure Stall Information & Historical Metrics**:
+  - What Linux load average counts (runnable and `D`-state tasks).
+  - Per-CPU and per-process views: `mpstat -P ALL 1`, `pidstat 1`.
+  - Pressure Stall Information in `/proc/pressure/{cpu,memory,io}`.
+  - Historical data with `sysstat`/`sar`; the USE method (Utilization, Saturation, Errors).
+- [ ] **3_9_8 Profiling and Tracing with `perf` and eBPF Tools**:
+  - `perf top`, `perf record` / `perf report`; the flame graph idea.
+  - eBPF tracing tools (bcc tools, `bpftrace` one-liners) for exec, block I/O latency and TCP retransmits; kernel and package requirements.
+- [ ] **3_9_9 Crash Dumps, Core Dumps & Hung Tasks**:
+  - Kernel oops vs panic; `kdump`/`kexec` and analysing a vmcore at a concept level.
+  - Application core dumps with `systemd-coredump` and `coredumpctl`; `ulimit -c`.
+  - Magic SysRq; hung task warnings in the kernel log.
+- [ ] **3_9_10 Linux Troubleshooting Scenarios**:
+  - High load average with idle CPU (`D` state, I/O wait, a hung NFS server).
   - A process killed by the OOM killer.
-  - "No space left on device" with free blocks (inode exhaustion, deleted-but-open files via `lsof +L1`).
+  - "No space left on device" with free blocks (inode exhaustion, deleted-but-open files via `lsof +L1`); a full `/boot` blocking a kernel update.
+  - A filesystem remounted read-only after I/O errors.
   - "Address already in use", a service that will not start, and "Permission denied" (`namei -l`).
 
 ---

@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_5 Deadlock Deep Dive  
-> **Checklist đối chiếu**: [1_5_3](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_5_3](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -421,3 +421,6 @@ gcc -Wall -Wextra rag_cycle_detector.c -o rag_cycle_detector
 - [Richard C. Holt (1972) Some Deadlock Properties of Computer Systems](https://dl.acm.org/doi/10.1145/356603.356607) - Công trình kinh điển trên ACM Computing Surveys thiết lập cấu trúc hình thức của Đồ thị Phân bổ Tài nguyên (RAG) và chứng minh các định lý chu trình.
 - [OSTEP Chapter 32: Concurrency Bugs (Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau)](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf) - Chương sách giáo khoa chính thống phân tích về Đồ thị Chờ (Wait-For Graph), điều kiện chu trình và kỹ thuật phòng ngừa bế tắc.
 - [Linux Programmer's Manual: pthreads(7)](https://man7.org/linux/man-pages/man7/pthreads.7.html) - Tổng quan kiến trúc thư viện luồng chuẩn POSIX và quản lý tài nguyên đồng bộ trên Linux.
+
+---
+👉 **Bài tiếp theo**: [1_5_4 Deadlock Prevention](<./1_5_4 Deadlock Prevention.md>)

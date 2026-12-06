@@ -1,7 +1,7 @@
 {
   "name": "selflearn-squad",
-  "version": "1.6.0",
-  "description": "Autonomous Self-Learning squad for Google Antigravity, featuring Teacher-Orchestrator, one Curriculum Author per lesson (writes the draft at once, no research up front, run in parallel), and parallel independent Verifiers that check every claim on official pages after writing.",
+  "version": "1.7.0",
+  "description": "Autonomous Self-Learning squad for Google Antigravity, featuring Teacher-Orchestrator and one Curriculum Author per lesson (writes, checks and closes the lesson at once, run in parallel). Independent Verifiers check claims on official pages only when the learner asks.",
   "author": {
     "name": "HelloMinh2122005",
     "email": "phandinhminh48@gmail.com"
@@ -14,6 +14,6 @@
     "curriculum-writer",
     "multi-agent",
     "write-first",
-    "parallel-verification"
+    "on-demand-verification"
   ]
 }

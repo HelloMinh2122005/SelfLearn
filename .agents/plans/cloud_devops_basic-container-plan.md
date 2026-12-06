@@ -1,5 +1,7 @@
 # Curriculum Build Plan: `cloud_devops_basic/container`
 
+> **Process override (05-12-2026)**: lessons, module READMEs and labs are written and closed by authors only (`.agents/rules/05-verification-gates.md` section 2). Everything below about researchers, writers, verifiers, ledgers, evidence indexes, `VERIFIED` rows, `PASS` verdicts, verify loops and `Đã kiểm chứng` headers applies **only when the learner asks for an on-demand verification** (section 4 of that rule). In the default path the lesson DoD is: exact path and name, all 7 sections, scope covered, analogy + Mermaid, Section 4 example with code-policy labels, 2–3 quiz questions, ≥ 2 specific Tier-1 links, `evidence.py lesson` draft mode exit `0`, `check_curriculum.py --online --only` exit `0`, header `Đã viết (<WRITE id>, <date>)`, checklist ticked when the course has a tracker checklist.
+
 > Owner: `teacher-orchestrator`. This file is the **manifest** for writing the lesson files and building the lab folders of the container track (Domain 6: Docker/Podman, Kubernetes, Helm, GitLab CI/CD, observability).
 > It is a plan, not curriculum. Nothing in it is a verified technical fact. The topic READMEs were drafted on 15-11-2026 **without** the squad's gates. Every fact must still pass gates G1 to G5 (`.agents/rules/05-verification-gates.md`).
 > The older plan `cloud_devops_basic-plan.md` does **not** apply to this track. Its section 8 puts containers out of scope.

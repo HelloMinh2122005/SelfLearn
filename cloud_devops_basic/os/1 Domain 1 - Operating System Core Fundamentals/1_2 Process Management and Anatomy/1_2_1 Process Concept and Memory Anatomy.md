@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_2 Process Management and Anatomy  
 > **Chủ đề**: Khái niệm tiến trình và giải phẫu không gian địa chỉ bộ nhớ ảo: Text, Data, BSS, Heap và Stack  
 > **Trạng thái**: Draft (WRITE-CDB-1_2_1, 14-11-2026)  
-> **Checklist đối chiếu**: [1_2_1](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_2_1](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -287,3 +287,6 @@ Trong thiết kế phần mềm hệ thống và vận hành hạ tầng Cloud, 
 - [OSTEP Chapter 13: Address Spaces](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf) - Giáo trình OSTEP phân tích chi tiết cấu trúc không gian địa chỉ bộ nhớ ảo của tiến trình, cơ chế phát triển của Heap (grows up) và Stack (grows down), cùng các yêu cầu bảo vệ phân vùng.
 - [Linux Manual Pages: size(1)](https://man7.org/linux/man-pages/man1/size.1.html) - Tài liệu hướng dẫn chính thức từ GNU Binary Utilities mô tả tiện ích `size` phân tích kích thước các phân đoạn `text`, `data`, `bss` của tệp nhị phân ELF.
 - [Linux Manual Pages: proc_pid_maps(5)](https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html) - Đặc tả kỹ thuật chính thức từ Linux man-pages project về định dạng tệp ảo `/proc/[pid]/maps`, mô tả các vùng bộ nhớ ảo (VMAs) và cờ quyền hạn truy cập của tiến trình.
+
+---
+👉 **Bài tiếp theo**: [1_2_2 Process States and Transitions](<./1_2_2 Process States and Transitions.md>)

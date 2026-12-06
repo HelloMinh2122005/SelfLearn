@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_1 OS Architecture and Hardware Privilege Modes  
 > **Chủ đề**: Lời gọi hệ thống và cơ chế bẫy phần mềm: Ranh giới bảo vệ, chuyển đổi đặc quyền CPU và quy ước gọi x86-64  
 > **Trạng thái**: Draft (WRITE-CDB-1_1_3, 14-11-2026)  
-> **Checklist đối chiếu**: [1_1_3](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_1_3](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -296,3 +296,6 @@ Chỉ lệnh `sysretq` thực hiện các thao tác nguyên tử (atomic) sau:
 - [OSTEP Chapter 6: Mechanism: Limited Direct Execution](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf) - Giáo trình *Operating Systems: Three Easy Pieces* (Remzi H. Arpaci-Dusseau & Andrea C. Arpaci-Dusseau), phân tích chi tiết cơ chế System Calls, Software Traps, Bảng bẫy (Trap Table), per-process Kernel Stack và lệnh Return-from-trap.
 - [Linux Manual Pages: syscall(2)](https://man7.org/linux/man-pages/man2/syscall.2.html) - Tài liệu hướng dẫn chính thức từ Linux man-pages project về giao diện lời gọi hệ thống gián tiếp, đặc tả chi tiết kiến trúc thanh ghi và Calling Conventions trên x86-64.
 - [Linux Manual Pages: intro(2)](https://man7.org/linux/man-pages/man2/intro.2.html) - Tổng quan chính thức của Linux Programmer's Manual về vai trò của các hàm C library wrappers đối với System Calls và cơ chế bắt lỗi hệ thống (`errno`).
+
+---
+👉 **Bài tiếp theo**: [1_1_4 Kernel Architectures: Monolithic, Microkernel & Hybrid](<./1_1_4 Kernel Architectures Monolithic Microkernel Hybrid.md>)

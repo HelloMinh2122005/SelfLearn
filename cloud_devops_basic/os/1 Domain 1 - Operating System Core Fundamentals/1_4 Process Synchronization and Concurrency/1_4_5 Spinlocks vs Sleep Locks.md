@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_4 Process Synchronization and Concurrency  
 > **Chủ đề**: Khóa bận (Spinlocks) vs Khóa ngủ (Sleep Locks): Bản chất kỹ thuật, chi phí chu kỳ CPU, quy tắc ngắt Kernel và cơ chế Linux Futex  
 > **Trạng thái**: Draft (WRITE-CDB-1_4_5, 14-11-2026)  
-> **Checklist đối chiếu**: [1_4_5](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_4_5](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -368,3 +368,6 @@ Trong quản trị hạ tầng Cloud, Kubernetes và lập trình nhân Linux, c
 - [Linux Kernel Documentation: Spinlocks](https://docs.kernel.org/locking/spinlocks.html) - Hướng dẫn chính thức từ Linux Kernel Documentation về quy tắc sử dụng Spinlocks trong Ring 0, ngữ cảnh ngắt và hàm cứu sinh `spin_lock_irqsave()`.
 - [Linux Manual Pages: futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html) - Đặc tả kỹ thuật chuẩn về System Call `futex`, phân tích chi tiết cơ chế phân tách Fastpath (User Space) vs Slowpath (Kernel Wait Queue).
 - [Microsoft Learn: User Mode and Kernel Mode](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode) - Tài liệu kiến trúc phân tầng đặc quyền phần cứng CPU giữa User Mode và Kernel Mode từ Microsoft Learn.
+
+---
+👉 **Bài tiếp theo**: [1_4_6 Semaphores](<./1_4_6 Semaphores.md>)

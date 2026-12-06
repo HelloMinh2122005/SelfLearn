@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_5 Deadlock Deep Dive  
-> **Checklist đối chiếu**: [1_5_7](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_5_7](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -329,3 +329,6 @@ top -p $PID -H
 - [Mogul & Ramakrishnan (1997) Eliminating Receive Livelock in an Interrupt-Driven Kernel](https://dl.acm.org/doi/10.1145/263326.263335) - Công trình kinh điển trên ACM Transactions on Computer Systems (TOCS) đặt nền móng giải quyết Receive Livelock ở tầng mạng hệ điều hành.
 - [Linux Programmer's Manual - pthread_rwlockattr_setkind_np(3)](https://man7.org/linux/man-pages/man3/pthread_rwlockattr_setkind_np.3.html) - Đặc tả kỹ thuật thiết lập chính sách ưu tiên chống Starvation cho Reader-Writer Lock trong Glibc.
 - [Linux Kernel Documentation - NAPI (New API)](https://docs.kernel.org/networking/napi.html) - Tài liệu chính thức từ Linux Kernel về cơ chế chuyển đổi ngắt sang thăm dò chống Livelock mạng.
+
+---
+👉 **Bài tiếp theo**: [1_6_1 CPU Burst vs I/O Burst Cycle](<../1_6 CPU Scheduling/1_6_1 CPU Burst vs IO Burst Cycle.md>)

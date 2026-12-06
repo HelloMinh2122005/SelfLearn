@@ -62,7 +62,7 @@ Mỗi khi người học muốn tìm hiểu một chủ đề mới hoặc yêu 
 
 ### 2.2 Ranh giới với tính trung thực (rule 01 và 05 vẫn thắng)
 
-- Giải thích dễ hiểu được **diễn đạt lại**, nhưng mọi fact kỹ thuật trong đó (kể cả câu kiểu "hàm này thường dùng để...") đều phải mang claim tag `C<P>.n` để verifier kiểm. Đơn giản hóa không được biến thành sai: verifier chấm `FAIL` khi câu nói rộng hơn trang nguồn.
+- Giải thích dễ hiểu được **diễn đạt lại**, nhưng mọi fact kỹ thuật trong đó (kể cả câu kiểu "hàm này thường dùng để...") đều phải mang claim tag `C<P>.n` để có thể kiểm chứng khi người học yêu cầu. Đơn giản hóa không được biến thành sai: một câu nói rộng hơn trang nguồn là câu sai.
 - Không chắc một fact thì bỏ ý đó hoặc nói khái quát hơn. Ví dụ dữ liệu hoặc code minh họa ghi chú là *ví dụ minh họa*, cú pháp của nó cũng mang tag, và không được nói ví dụ đó đã chạy thử nếu chưa chạy.
 - Ngân sách 24 KB không đổi. Phần dành cho người mới **thay thế** chi tiết nâng cao chứ không cộng thêm: cắt phần nâng cao trước.
 

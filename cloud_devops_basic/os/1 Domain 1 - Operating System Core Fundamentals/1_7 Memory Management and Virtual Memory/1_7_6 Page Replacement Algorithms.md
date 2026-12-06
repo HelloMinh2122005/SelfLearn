@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_7 Memory Management and Virtual Memory  
-> **Checklist đối chiếu**: [1_7_6](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_7_6](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -391,3 +391,6 @@ $$\implies \mathbf{Số\ lần\ Page\ Fault\ (4\ Frames) = 10\ lần}$$
 - [Bélády, L. A. (1966) - A study of replacement algorithms for a virtual-storage computer](https://ieeexplore.ieee.org/document/5392028) - Công trình nghiên cứu lịch sử trên IBM Systems Journal thiết lập thuật toán thay thế trang tối ưu MIN/OPT.
 - [Linux Kernel Documentation - Page Frame Reclamation](https://docs.kernel.org/admin-guide/sysctl/vm.html) - Cơ chế thu hồi khung trang và tiến trình kswapd trong nhân hệ điều hành Linux.
 - [Linux Kernel Documentation - Memory Management /proc/meminfo](https://docs.kernel.org/filesystems/proc.html) - Đặc tả chi tiết các trường Active/Inactive page cache trong `/proc/meminfo`.
+
+---
+👉 **Bài tiếp theo**: [1_7_7 Thrashing and the Working Set Model](<./1_7_7 Thrashing and the Working Set Model.md>)

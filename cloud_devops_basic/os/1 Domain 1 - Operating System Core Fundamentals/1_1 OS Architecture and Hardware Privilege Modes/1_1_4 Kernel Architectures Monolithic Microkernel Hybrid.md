@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_1 OS Architecture and Hardware Privilege Modes  
 > **Chủ đề**: Phân tích kiến trúc nhân hệ điều hành: Monolithic, Microkernel và Hybrid Kernel  
 > **Trạng thái**: Verified (WRITE-CDB-1_1_4, 14-11-2026)  
-> **Checklist đối chiếu**: [1_1_4](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_1_4](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -426,3 +426,6 @@ Windows NT được gọi là Hybrid Kernel vì nó kết hợp đặc tính c�
 - [Microsoft Learn: User Mode and Kernel Mode](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode) - Hướng dẫn kỹ thuật từ Microsoft về cơ chế chia sẻ không gian địa chỉ ảo trong Kernel Mode và rủi ro đổ vỡ hệ thống của kernel driver.
 - [Linux Manual Pages: lsmod(8)](https://man7.org/linux/man-pages/man8/lsmod.8.html) - Hướng dẫn chính thức về tiện ích dòng lệnh `lsmod` hiển thị trạng thái các Loadable Kernel Modules từ `/proc/modules`.
 - [Linux Manual Pages: modinfo(8)](https://man7.org/linux/man-pages/man8/modinfo.8.html) - Hướng dẫn chính thức về tiện ích `modinfo` trích xuất thông tin siêu dữ liệu từ các tệp module nhân Linux (`.ko`).
+
+---
+👉 **Bài tiếp theo**: [1_2_1 Process Concept and Memory Anatomy](<../1_2 Process Management and Anatomy/1_2_1 Process Concept and Memory Anatomy.md>)

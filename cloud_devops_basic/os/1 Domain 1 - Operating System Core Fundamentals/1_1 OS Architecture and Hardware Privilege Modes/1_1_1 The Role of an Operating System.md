@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_1 OS Architecture and Hardware Privilege Modes  
 > **Chủ đề**: Vai trò nền tảng của hệ điều hành: Quản lý tài nguyên, trừu tượng hóa phần cứng và bảo vệ cô lập hệ thống  
 > **Trạng thái**: Draft (WRITE-CDB-1_1_1, 14-11-2026)  
-> **Checklist đối chiếu**: [1_1_1](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_1_1](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -227,3 +227,6 @@ Ba trụ cột cốt lõi gồm:
 - [Linux Manual Pages: uname(1)](https://man7.org/linux/man-pages/man1/uname.1.html) - Tài liệu hướng dẫn chính thức chuẩn POSIX/Linux về lệnh `uname`, tra cứu các tùy chọn in phiên bản kernel (`-r`) và kiến trúc máy (`-m`).
 - [Linux Manual Pages: proc_version(5)](https://man7.org/linux/man-pages/man5/proc_version.5.html) - Đặc tả kỹ thuật tập tin ảo `/proc/version` định danh chuỗi phiên bản Linux Kernel đang chạy.
 - [Linux Manual Pages: lscpu(1)](https://man7.org/linux/man-pages/man1/lscpu.1.html) - Hướng dẫn chính thức về tiện ích `lscpu` tổng hợp thông tin vi kiến trúc CPU từ `sysfs` và `/proc/cpuinfo`.
+
+---
+👉 **Bài tiếp theo**: [1_1_2 Dual-Mode Operation: User Mode vs Kernel Mode](<./1_1_2 Dual-Mode Operation User Mode vs Kernel Mode.md>)

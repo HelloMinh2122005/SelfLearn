@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_5 Deadlock Deep Dive  
-> **Checklist đối chiếu**: [1_5_4](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_5_4](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -422,3 +422,6 @@ Khi sử dụng `pthread_mutex_trylock()`, nếu thời gian chờ (delay) giữ
 - [Havender, J. W. (1968) Avoiding deadlock in multitasking systems](https://dl.acm.org/doi/10.1147/sj.72.0074) - Công trình gốc trên IBM Systems Journal thiết lập nguyên lý trật tự tuyến tính cho tài nguyên.
 - [Linux Programmer's Manual - pthread_mutex_trylock(3p)](https://man7.org/linux/man-pages/man3/pthread_mutex_trylock.3p.html) - Đặc tả kỹ thuật hàm khóa mutex không phong tỏa chuẩn POSIX.
 - [Herlihy, M. (1991) Wait-Free Synchronization](https://dl.acm.org/doi/10.1145/114005.102808) - Tài liệu nền tảng trên ACM TOPLAS về cấu trúc dữ liệu không dùng khóa (Lock-free / Wait-free).
+
+---
+👉 **Bài tiếp theo**: [1_5_5 Deadlock Avoidance and Banker's Algorithm](<./1_5_5 Deadlock Avoidance and Bankers Algorithm.md>)

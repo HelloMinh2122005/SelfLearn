@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_6 CPU Scheduling  
-> **Checklist đối chiếu**: [1_6_1](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_6_1](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -354,3 +354,6 @@ Trong các ứng dụng backend Java (Spring Boot / Tomcat) hoặc Golang, cấu
 - [Linux Programmer's Manual: proc(5)](https://man7.org/linux/man-pages/man5/proc.5.html) - Đặc tả cấu trúc các tệp tin hệ thống ảo `/proc/[pid]/stat` và thông tin trạng thái lập lịch luồng trên Linux.
 - [Linux User's Manual: pidstat(1)](https://man7.org/linux/man-pages/man1/pidstat.1.html) - Hướng dẫn sử dụng công cụ đo lường mức độ sử dụng CPU (`-u`) và thông lượng I/O (`-d`) của tiến trình trên Linux.
 - [Linux Programmer's Manual: sched(7)](https://man7.org/linux/man-pages/man7/sched.7.html) - Tổng quan cấu trúc và cơ chế điều phối tiến trình trên nhân Linux.
+
+---
+👉 **Bài tiếp theo**: [1_6_2 Preemptive vs Non-Preemptive Scheduling](<./1_6_2 Preemptive vs Non-Preemptive Scheduling.md>)

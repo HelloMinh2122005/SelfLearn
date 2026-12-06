@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_6 CPU Scheduling  
-> **Checklist đối chiếu**: [1_6_3](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_6_3](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -384,3 +384,6 @@ Thời gian hoàn thành trung bình (Average Turnaround):  13.00 ms
 - [OSTEP Chapter 7: CPU Scheduling (Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau)](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) - Giáo trình hệ điều hành chuẩn mực phân tích cơ chế FIFO/FCFS, công thức Turnaround Time và Hiệu ứng đoàn tàu (Mục 7.2-7.3, trang 2-4).
 - [Blasgen et al. (1979) The Convoy Phenomenon (ACM SIGOPS Operating Systems Review)](https://dl.acm.org/doi/10.1145/850657.850659) - Công trình nghiên cứu kinh điển chính thức đặt tên và chứng minh bản chất toán học của hiện tượng Convoy Effect.
 - [Linux Programmer's Manual: sched(7)](https://man7.org/linux/man-pages/man7/sched.7.html) - Tổng quan các chính sách điều phối tiến trình trên nhân Linux và so sánh giữa Non-preemptive vs Preemptive Scheduling.
+
+---
+👉 **Bài tiếp theo**: [1_6_4 Shortest Job First and SRTF](<./1_6_4 Shortest Job First and SRTF.md>)

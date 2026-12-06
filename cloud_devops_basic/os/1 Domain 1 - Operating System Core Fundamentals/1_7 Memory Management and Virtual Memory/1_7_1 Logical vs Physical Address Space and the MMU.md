@@ -375,3 +375,6 @@ pmap -x 14258
 - [Linux Programmer's Manual: proc(5) - /proc/[pid]/maps](https://man7.org/linux/man-pages/man5/proc.5.html) - Cẩm nang đặc tả định dạng ánh xạ bộ nhớ ảo của tiến trình Linux qua hệ thống tập tin ảo `/proc`.
 - [Linux Programmer's Manual: pmap(1)](https://man7.org/linux/man-pages/man1/pmap.1.html) - Tài liệu hướng dẫn sử dụng công cụ hiển thị bản đồ bộ nhớ chi tiết của tiến trình trên hệ điều hành Linux.
 - [Intel 64 and IA-32 Architectures Software Developer's Manual (Volume 3A: System Programming Guide, Chapter 3: Protected-Mode Memory Management)](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html) - Tài liệu chuẩn của Intel về cơ chế chuyển đổi địa chỉ phần cứng, chế độ bảo vệ và kiến trúc bộ nhớ vi xử lý x86.
+
+---
+👉 **Bài tiếp theo**: [1_7_2 Contiguous Allocation and Fragmentation](<./1_7_2 Contiguous Allocation and Fragmentation.md>)

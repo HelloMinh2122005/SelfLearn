@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_4 Process Synchronization and Concurrency  
 > **Chủ đề**: Khóa độc quyền tương hỗ (Mutex): Ngữ nghĩa sở hữu, các loại Mutex POSIX, hiện tượng Priority Inversion và kiến trúc 3 tầng của Linux Kernel  
 > **Trạng thái**: Verified (WRITE-CDB-1_4_4, 14-11-2026)  
-> **Checklist đối chiếu**: [1_4_4](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_4_4](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -332,3 +332,6 @@ Trong kỹ thuật vận hành hệ thống đám mây và microservices đa lu�
 - [Linux Manual Pages: pthread_mutexattr_setprotocol(3p)](https://man7.org/linux/man-pages/man3/pthread_mutexattr_setprotocol.3p.html) - Hướng dẫn chính thức về thuộc tính giao thức kế thừa mức ưu tiên `PTHREAD_PRIO_INHERIT`.
 - [Linux Kernel Documentation: Generic Mutex Subsystem (mutex-design.html)](https://docs.kernel.org/locking/mutex-design.html) - Tài liệu kiến trúc chính thức của hạt nhân Linux mô tả chi tiết thiết kế 3 tầng: Fastpath, Midpath (Optimistic Spinning) và Slowpath.
 - [OSTEP Chapter 28: Locks](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf) - Giáo trình chuẩn mực *Operating Systems: Three Easy Pieces* (Remzi H. Arpaci-Dusseau & Andrea C. Arpaci-Dusseau), phân tích chuyên sâu về cơ chế Mutex, sự cố Mars Pathfinder và đánh giá hiệu năng khóa.
+
+---
+👉 **Bài tiếp theo**: [1_4_5 Spinlocks vs Sleep Locks](<./1_4_5 Spinlocks vs Sleep Locks.md>)

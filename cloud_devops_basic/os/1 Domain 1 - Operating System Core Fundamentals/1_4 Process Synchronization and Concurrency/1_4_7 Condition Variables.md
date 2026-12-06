@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_4 Process Synchronization and Concurrency  
 > **Chủ đề**: Biến điều kiện (Condition Variables): Cơ chế hàng đợi chờ, nguyên tử hóa Mutex, Ngữ nghĩa Mesa, Thức tỉnh giả (Spurious Wakeup) và giải pháp Bounded Buffer  
 > **Trạng thái**: Draft (WRITE-CDB-1_4_7, 14-11-2026)  
-> **Checklist đối chiếu**: [1_4_7](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_4_7](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -416,3 +416,6 @@ gcc -O2 -pthread bounded_buffer_cond_demo.c -o bounded_buffer_cond_demo
 - [Linux Manual Pages: pthread_cond_wait(3p)](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html) - Đặc tả chuẩn POSIX Threads chính thức về các hàm `pthread_cond_wait`, `pthread_cond_signal`, `pthread_cond_broadcast` và cảnh báo bắt buộc về Thức tỉnh giả (Spurious Wakeups).
 - [Linux Manual Pages: pthreads(7)](https://man7.org/linux/man-pages/man7/pthreads.7.html) - Tổng quan chuẩn kiến trúc luồng POSIX Threads và các công cụ đồng bộ hóa đi kèm.
 - [Microsoft Learn: User Mode and Kernel Mode](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode) - Tài liệu kiến trúc phân tầng đặc quyền thực thi CPU giữa User Mode và Kernel Mode từ Microsoft Learn.
+
+---
+👉 **Bài tiếp theo**: [1_4_8 Classic Synchronization Problems](<./1_4_8 Classic Synchronization Problems.md>)

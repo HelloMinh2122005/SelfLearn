@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_5 Deadlock Deep Dive  
-> **Checklist đối chiếu**: [1_5_6](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_5_6](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -333,3 +333,6 @@ Thread 2 (Thread 0x7f9a899fe640 (LWP 32105)):
 - [MySQL 8.0 Reference Manual - InnoDB Deadlock Handling](https://dev.mysql.com/doc/refman/8.0/en/innodb-deadlocks-handling.html) - Đặc tả chi tiết cơ chế duy trì Wait-For Graph và thuật toán chọn nạn nhân rollback của InnoDB.
 - [Linux Programmer's Manual - gdb(1)](https://man7.org/linux/man-pages/man1/gdb.1.html) - Hướng dẫn sử dụng trình gỡ lỗi GNU Debugger để soi backtrace luồng tiến trình.
 - [Linux Programmer's Manual - futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html) - Đặc tả kỹ thuật system call đồng bộ hóa cơ bản của nhân Linux.
+
+---
+👉 **Bài tiếp theo**: [1_5_7 Deadlock vs Livelock vs Starvation](<./1_5_7 Deadlock vs Livelock vs Starvation.md>)

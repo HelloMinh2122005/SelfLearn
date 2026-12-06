@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_1 OS Architecture and Hardware Privilege Modes  
 > **Chủ đề**: Phân định ranh giới đặc quyền thực thi phần cứng giữa User Mode và Kernel Mode  
 > **Trạng thái**: Verified (WRITE-CDB-1_1_2, 14-11-2026)  
-> **Checklist đối chiếu**: [1_1_2](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_1_2](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -323,3 +323,6 @@ Có 3 nguyên nhân kỹ thuật chính:
 - [Linux Kernel Source: arch/x86/include/asm/segment.h](https://raw.githubusercontent.com/torvalds/linux/master/arch/x86/include/asm/segment.h) - Mã nguồn nhân Linux chính thức định nghĩa mặt nạ phân đoạn phần cứng `SEGMENT_RPL_MASK` (0x3) và các cấp độ phân đoạn Ring 0 / Ring 3 trên x86-64.
 - [Linux Kernel Source: arch/x86/kernel/traps.c](https://raw.githubusercontent.com/torvalds/linux/master/arch/x86/kernel/traps.c) - Mã nguồn nhân Linux xử lý ngoại lệ phần cứng General Protection Fault (`exc_general_protection`) và điều hướng phát tín hiệu `SIGSEGV` khi mã User Mode vi phạm chỉ lệnh đặc quyền.
 - [Linux Manual Pages: syscall(2)](https://man7.org/linux/man-pages/man2/syscall.2.html) - Hướng dẫn chính thức về giao diện chuyển đổi giữa User Mode và Kernel Mode qua lời gọi hệ thống trong Linux.
+
+---
+👉 **Bài tiếp theo**: [1_1_3 System Calls and Software Traps](<./1_1_3 System Calls and Software Traps.md>)

@@ -1,7 +1,7 @@
 ---
 name: curriculum-verify
 description: >-
-  Use this skill after any lesson, README, or CHECKLIST.md in a SelfLearn course is written or changed. Runs mechanical checks for links, anchors, and checklist counters. Required by the Verifier gate in .agents/rules/05-verification-gates.md.
+  Use this skill after any lesson, README, or CHECKLIST.md in a SelfLearn course is written or changed. Runs mechanical checks for links, anchors, and checklist counters. Required by the author's draft check and close in .agents/rules/05-verification-gates.md; the ledger commands are used only in on-demand verification.
 ---
 
 # Curriculum Verify Skill

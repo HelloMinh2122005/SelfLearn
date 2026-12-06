@@ -1,7 +1,7 @@
 # 🧠 Operating Systems: Core Fundamentals Roadmap
 
 > **Domain**: Operating System Architecture & Classical CS Internals  
-> **Tracker Link**: [Return to Master Checklist](../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Tracker Link**: [Return to Master Checklist](../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Authoritative References**: *Operating System Concepts* (Silberschatz) | *Modern Operating Systems* (Tanenbaum) | [roadmap.sh/linux](https://roadmap.sh/linux)
 
 ---
@@ -16,7 +16,7 @@ flowchart TD
     M4 --> M5["<b>5. Deadlock Deep Dive</b><br/>4 Coffman Conditions, RAG, Banker's Algorithm"]
     M5 --> M6["<b>6. CPU Scheduling</b><br/>Burst Cycles, FCFS Convoy, SJF, Round Robin, MLFQ"]
     M6 --> M7["<b>7. Virtual Memory & Paging</b><br/>MMU, Page Tables, TLB, Page Fault Flow, LRU, Thrashing"]
-    M7 --> M8["<b>8. Storage & File Systems</b><br/>Inodes, Allocation Methods, Disk Scheduling"]
+    M7 -.-> M8["<b>8. Storage & File Systems → moved to Linux 3_6</b><br/>Inodes & Allocation in 3_6_1; Disk Scheduling → Linux I/O schedulers (infra 10_1_1)"]
 ```
 
 ---
@@ -273,6 +273,9 @@ flowchart TD
 ---
 
 ### Module 8: Storage & File Systems
+
+> **Moved (05-12-2026)**: this module has no lesson folder of its own. Files, inodes and allocation methods are taught as background in Linux lesson `3_6_1` ([linux/README.md, Module 6](../linux/README.md#module-6-virtual-filesystem-vfs--storage-internals)); disk scheduling is taught as the Linux I/O schedulers in the infrastructure track (`10_1_1`). The text below is kept as the scope reference for those lessons.
+
 1. **File Concept & Directory Organization**:
    - File attributes (Name, Identifier, Size, Permissions, Timestamps).
    - Hierarchical tree directory structure; hard links (multiple directory entries pointing to the same Inode) vs soft/symbolic links (file containing a path string to another file).

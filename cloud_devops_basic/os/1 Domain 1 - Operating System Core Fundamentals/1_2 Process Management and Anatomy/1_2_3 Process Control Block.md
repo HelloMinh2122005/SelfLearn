@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_2 Process Management and Anatomy  
 > **Chủ đề**: Khối điều khiển tiến trình (PCB / task_struct): Cấu trúc dữ liệu trung tâm quản lý định danh, ngữ cảnh phần cứng, bộ nhớ và tệp tin  
 > **Trạng thái**: Draft (WRITE-CDB-1_2_3, 14-11-2026)  
-> **Checklist đối chiếu**: [1_2_3](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_2_3](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -277,3 +277,6 @@ Mỗi tiến trình sở hữu một không gian địa chỉ ảo độc lập 
 - [Linux Manual Pages: proc_pid_status(5)](https://man7.org/linux/man-pages/man5/proc_pid_status.5.html) - Đặc tả kỹ thuật chính thức từ Linux man-pages project về tệp ảo `/proc/[pid]/status`, mô tả các trường trạng thái PCB: `Pid`, `PPid`, `State`, `FDSize`, `VmSize`, `VmRSS`, và `Threads`.
 - [Linux Manual Pages: proc_pid_fd(5)](https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html) - Hướng dẫn chính thức về thư mục ảo `/proc/[pid]/fd/` biểu diễn bảng mô tả tệp mở (File Descriptors) của tiến trình trong nhân Linux.
 - [Linux Kernel Documentation: active_mm](https://docs.kernel.org/mm/active_mm.html) - Tài liệu kỹ thuật chính thức của Linux Kernel giải thích vai trò của các trường quản lý bộ nhớ `task_struct->mm` và `active_mm` trong việc điều phối luồng và quản lý không gian địa chỉ.
+
+---
+👉 **Bài tiếp theo**: [1_2_4 Process Creation and Lifecycle: fork, exec, wait, exit](<./1_2_4 Process Creation and Lifecycle fork exec wait exit.md>)

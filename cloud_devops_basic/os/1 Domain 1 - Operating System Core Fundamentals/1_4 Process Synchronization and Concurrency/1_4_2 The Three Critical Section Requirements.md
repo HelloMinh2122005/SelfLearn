@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_4 Process Synchronization and Concurrency  
 > **Chủ đề**: Ba tiêu chuẩn vàng của Dijkstra giải quyết bài toán Miền găng: Mutual Exclusion, Progress và Bounded Waiting  
 > **Trạng thái**: Verified (WRITE-CDB-1_4_2, 14-11-2026)  
-> **Checklist đối chiếu**: [1_4_2](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_4_2](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -386,3 +386,6 @@ Trong kỹ thuật phát triển hệ thống và vận hành hạ tầng Cloud,
 
 - [Edsger W. Dijkstra: Cooperating Sequential Processes (EWD 123, 1965)](https://www.cs.utexas.edu/~EWD/ewd01xx/EWD123.PDF) - Bài báo khoa học nền tảng định nghĩa bài toán Miền găng và ba tiêu chuẩn đồng bộ hóa kinh điển (Section 2.1 & 2.2).
 - [OSTEP Chapter 28: Locks](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf) - Giáo trình *Operating Systems: Three Easy Pieces* (Remzi H. Arpaci-Dusseau & Andrea C. Arpaci-Dusseau), phân tích chuyên sâu về tiêu chí đánh giá khóa đồng bộ (Mutual Exclusion, Fairness, Performance) và thuật toán Peterson.
+
+---
+👉 **Bài tiếp theo**: [1_4_3 Hardware Synchronization Primitives](<./1_4_3 Hardware Synchronization Primitives.md>)

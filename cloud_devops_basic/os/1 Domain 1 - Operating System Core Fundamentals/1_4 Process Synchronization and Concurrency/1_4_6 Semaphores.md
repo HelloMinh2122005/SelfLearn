@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_4 Process Synchronization and Concurrency  
-> **Checklist đối chiếu**: [1_4_6](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_4_6](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -356,3 +356,6 @@ Khi sử dụng Named Semaphores (`sem_open("/my_semaphore", O_CREAT, ...)`):
 - [Linux Programmer's Manual - sem_overview(7)](https://man7.org/linux/man-pages/man7/sem_overview.7.html) - Đặc tả chuẩn POSIX Semaphore trên Linux (Unnamed vs Named, giá trị không âm).
 - [Linux Programmer's Manual - sem_getvalue(3)](https://man7.org/linux/man-pages/man3/sem_getvalue.3.html) - Chi tiết kỹ thuật về giá trị trả về của Semaphore và cách ứng xử khi có luồng bị block.
 - [Linux Programmer's Manual - sem_init(3)](https://man7.org/linux/man-pages/man3/sem_init.3.html) - Cú pháp khởi tạo POSIX unnamed semaphore và ý nghĩa cờ pshared.
+
+---
+👉 **Bài tiếp theo**: [1_4_7 Condition Variables](<./1_4_7 Condition Variables.md>)

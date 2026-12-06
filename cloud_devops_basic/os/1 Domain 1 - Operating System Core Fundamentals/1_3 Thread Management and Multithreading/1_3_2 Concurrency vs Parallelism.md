@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_3 Thread Management and Multithreading  
 > **Chủ đề**: Phân định Concurrency và Parallelism, Định luật Amdahl và kỹ thuật kiểm soát CPU Affinity trên Linux  
 > **Trạng thái**: Verified (WRITE-CDB-1_3_2, 14-11-2026)  
-> **Checklist đối chiếu**: [1_3_2](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_3_2](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -380,3 +380,6 @@ Trong thiết kế kiến trúc phần mềm Cloud và vận hành hạ tầng D
 - [University of Wisconsin-Madison: Mark D. Hill (Gene M. Amdahl Professor of CS)](https://pages.cs.wisc.edu/~markhill/) - Phân tích lý thuyết điện toán song song chuyên sâu về công thức định luật Amdahl "S = 1 / ((1 - P) + P/N)" trên kiến trúc vi xử lý đa nhân.
 - [Linux Manual Pages: pthread_setaffinity_np(3)](https://man7.org/linux/man-pages/man3/pthread_setaffinity_np.3.html) - Hướng dẫn chính thức từ Linux man-pages về hàm thiết lập mặt nạ gắn kết CPU (CPU Affinity) cho luồng POSIX.
 - [Linux Manual Pages: mpstat(1)](https://man7.org/linux/man-pages/man1/mpstat.1.html) - Tài liệu hướng dẫn chính thức về tiện ích `mpstat` báo cáo thống kê mức sử dụng riêng biệt của từng CPU core trên Linux.
+
+---
+👉 **Bài tiếp theo**: [1_3_3 Multithreading Models](<./1_3_3 Multithreading Models.md>)

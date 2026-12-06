@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_2 Process Management and Anatomy  
 > **Chủ đề**: Phân biệt bản chất tiến trình Zombie và Orphan: Vòng đời kết thúc, cơ chế wait(), reparenting sang init/subreaper và phòng ngừa rò rỉ PID  
 > **Trạng thái**: Draft (WRITE-CDB-1_2_5, 14-11-2026)  
-> **Checklist đối chiếu**: [1_2_5](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_2_5](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -301,3 +301,6 @@ Trong quản trị hạ tầng máy chủ và container hóa (Docker/Kubernetes)
 - [OSTEP Chapter 4: Processes](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) - Giáo trình chuẩn mực *Operating Systems: Three Easy Pieces* (Remzi H. Arpaci-Dusseau & Andrea C. Arpaci-Dusseau), phân tích chi tiết trạng thái Zombie, mục PCB tối thiểu lưu mã thoát và cơ chế thu hoạch tiến trình qua `wait()`.
 - [Linux Manual Pages: wait(2)](https://man7.org/linux/man-pages/man2/wait.2.html) - Tài liệu hướng dẫn chính thức từ Linux man-pages project về lời gọi hệ thống `wait`, `waitpid`, định nghĩa kỹ thuật của Zombie process và cơ chế nhận nuôi con mồ côi (adoption by init).
 - [Linux Manual Pages: PR_SET_CHILD_SUBREAPER(2const)](https://man7.org/linux/man-pages/man2/PR_SET_CHILD_SUBREAPER.2const.html) - Đặc tả kỹ thuật chính thức về thao tác `PR_SET_CHILD_SUBREAPER` trong lời gọi hệ thống `prctl`, cho phép một tiến trình tổ tiên đóng vai trò làm subreaper nhận nuôi và dọn dẹp các tiến trình con mồ côi.
+
+---
+👉 **Bài tiếp theo**: [1_2_6 Context Switching](<./1_2_6 Context Switching.md>)

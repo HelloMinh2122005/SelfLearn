@@ -1,5 +1,7 @@
 # Curriculum Build Plan: `cloud_devops_basic`
 
+> **Process override (05-12-2026)**: lessons, module READMEs and labs are written and closed by authors only (`.agents/rules/05-verification-gates.md` section 2). Everything below about researchers, writers, verifiers, ledgers, evidence indexes, `VERIFIED` rows, `PASS` verdicts, verify loops and `Đã kiểm chứng` headers applies **only when the learner asks for an on-demand verification** (section 4 of that rule). In the default path the lesson DoD is: exact path and name, all 7 sections, scope covered, analogy + Mermaid, Section 4 example with code-policy labels, 2–3 quiz questions, ≥ 2 specific Tier-1 links, `evidence.py lesson` draft mode exit `0`, `check_curriculum.py --online --only` exit `0`, header `Đã viết (<WRITE id>, <date>)`, checklist ticked when the course has a tracker checklist.
+
 > Owner: `teacher-orchestrator`. This file is the **manifest** for building lesson folders and files for the 4 courses in `cloud_devops_basic/` (`os`, `network`, `linux`, `windows`).
 > It is a plan, not curriculum. Nothing in it is a verified technical fact. Every fact must still pass gates G1 to G5 (`.agents/rules/05-verification-gates.md`).
 
@@ -11,7 +13,7 @@ The checklist stays at `cloud_devops_basic/CHECKLIST.md` and remains the single 
 
 ```text
 cloud_devops_basic/
-├── CHECKLIST.md                                   # single tracker, 5 domains, 154 items
+├── CHECKLIST.md                                   # single tracker, 5 domains, 167 items
 ├── .evidence/research/TASK-CDB-<module>-R<n>.md   # Claim Ledgers (written by researchers)
 ├── .evidence/WRITE-CDB-<id>.md                    # evidence index per lesson (written by writers)
 ├── os/
@@ -31,7 +33,7 @@ cloud_devops_basic/
 
 Naming rules: English names. Use ` - ` and never `:`. Use `and` instead of `&`. No `/`, backticks, `?`, or `'` in names (so `/proc` becomes `proc Filesystem`).
 
-Totals: **154 lesson files + 33 module `README.md` files**.
+Totals: **167 lesson files + 32 module `README.md` files** (updated 05-12-2026: OS module 1_8 folded into Linux 3_6, Domain 3 expanded from 32 to 48 lessons; see section 4.3).
 
 ---
 
@@ -47,7 +49,7 @@ The checker currently fails on `cloud_devops_basic` with 8 errors. Every writer'
 | P0-4 | `CHECKLIST.md` | Domain 3: add `#### 3.1` to `#### 3.5` topic headings and renumber item IDs per the mapping in section 4.3. Do not change item text other than the ID. |
 | P0-5 | `CHECKLIST.md` | Domain 4: add `#### 4.1` to `#### 4.4` topic headings and renumber item IDs per section 4.4. |
 | P0-6 | `CHECKLIST.md` | Domain 5: add a `#### 5.1 Wire-Level Inspection and Diagnostic Toolkit` heading. IDs are unchanged. |
-| P0-7 | `os/README.md` line 4 | Anchor `...-35-items` becomes `#domain-1-operating-system-core-fundamentals-45-items`. |
+| P0-7 | `os/README.md` line 4 | Anchor `...-35-items` becomes `#domain-1-operating-system-core-fundamentals-42-items`. |
 | P0-8 | `network/README.md` line 4 | Anchor `...-39-items` becomes `#domain-2-computer-networking-core-fundamentals-33-items`. |
 | P0-9 | `README.md` line 15 | Change `109 core competencies` to `113`. |
 
@@ -56,7 +58,7 @@ Phase 0 changes no technical claims, so it needs only G4. G1 to G3 and G5 do not
 
 ---
 
-## 3. Per-Module Run (Repeat 33 Times)
+## 3. Per-Module Run (Repeat 32 Times)
 
 One run = one Tier-2 module folder. IDs: research `TASK-CDB-<lesson id>` (one per lesson, claim prefix `R<P>`; older ledgers use `TASK-CDB-<module>-R1/R2`), writing `WRITE-CDB-<lesson id>`, module overview `WRITE-CDB-<module>-README`.
 
@@ -69,13 +71,13 @@ One run = one Tier-2 module folder. IDs: research `TASK-CDB-<lesson id>` (one pe
 7. **Close**: The writer marks the module's items `[x]` in `CHECKLIST.md` and updates the counters. Then the writer adds one link line under the module's heading in the course README (template in section 6), and runs the checker once on the whole course (`--online`, no `--only`). The teacher teaches the module to the learner and states the verification results.
 
 Recommended order (follows the checklist's 4-phase path):
-`1_1 → 1_8` → `2_1 → 2_8` → `3_1 → 3_9` → `4_1 → 4_7` → `5_1`.
+`1_1 → 1_7` → `2_1 → 2_8` → `3_1 → 3_9` (for the infrastructure-role interview, Linux first: see `cloud_devops_basic-missing-lessons-prompt.md`) → `4_1 → 4_7` → `5_1`.
 
 ---
 
 ## 4. Module Manifest
 
-### 4.1 Course `os/` — `1 Domain 1 - Operating System Core Fundamentals` (45 lessons)
+### 4.1 Course `os/` — `1 Domain 1 - Operating System Core Fundamentals` (42 lessons; module 1_8 moved to Linux 3_6 on 05-12-2026)
 
 | Module folder | What the module teaches (for the learner) | Lesson files (`.md`) |
 | :--- | :--- | :--- |
@@ -86,7 +88,6 @@ Recommended order (follows the checklist's 4-phase path):
 | `1_5 Deadlock Deep Dive` | When processes block each other forever, the four conditions behind it, and the ways to prevent, avoid, detect, or ignore it. | `1_5_1 What is Deadlock` · `1_5_2 The Four Coffman Conditions` · `1_5_3 Resource Allocation Graph` · `1_5_4 Deadlock Prevention` · `1_5_5 Deadlock Avoidance and Bankers Algorithm` · `1_5_6 Deadlock Detection and Recovery` · `1_5_7 Deadlock vs Livelock vs Starvation` |
 | `1_6 CPU Scheduling` | How the kernel decides who runs next, and the trade-offs of the classic algorithms. | `1_6_1 CPU Burst vs IO Burst Cycle` · `1_6_2 Preemptive vs Non-Preemptive Scheduling` · `1_6_3 First-Come First-Served Scheduling` · `1_6_4 Shortest Job First and SRTF` · `1_6_5 Priority Scheduling and Aging` · `1_6_6 Round Robin Scheduling` · `1_6_7 Multilevel Feedback Queue` |
 | `1_7 Memory Management and Virtual Memory` | How virtual addresses become physical ones, paging and the TLB, page faults, page replacement, and thrashing. | `1_7_1 Logical vs Physical Address Space and the MMU` · `1_7_2 Contiguous Allocation and Fragmentation` · `1_7_3 Paging Architecture` · `1_7_4 Translation Lookaside Buffer` · `1_7_5 Virtual Memory and Demand Paging` · `1_7_6 Page Replacement Algorithms` · `1_7_7 Thrashing and the Working Set Model` |
-| `1_8 Storage and File Systems` | How files are described (inodes), laid out on disk, and how disk requests are ordered. | `1_8_1 File Systems and Inode Architecture` · `1_8_2 File Allocation Methods` · `1_8_3 Disk Scheduling Algorithms` |
 
 ### 4.2 Course `network/` — `2 Domain 2 - Computer Networking Core Fundamentals` (43) and `5 Domain 5 - Wire-Level Network Inspection and Diagnostics` (12)
 
@@ -102,23 +103,28 @@ Recommended order (follows the checklist's 4-phase path):
 | `2_8 Network Security Boundaries Firewalls and VPN Tunnels` *(network README Module 9)* | How packet filters decide what passes, and how tunnels and VPNs carry traffic between networks. | `2_8_1 Stateless vs Stateful Packet Filtering` · `2_8_2 VPNs and IP Tunneling` |
 | `5_1 Wire-Level Inspection and Diagnostic Toolkit` *(in `5 Domain 5 - ...`; this is network README Module 8)* | The command-line tools for seeing every layer in practice, and how to combine them to troubleshoot. | `5_1_1 Network Interface Inspection` · `5_1_2 Address Resolution Inspection` · `5_1_3 Socket and Connection Inspection` · `5_1_4 Reachability and Latency Testing with ping` · `5_1_5 Route Path Tracing` · `5_1_6 DNS Resolution Inspection` · `5_1_7 Raw Port Probing with Netcat` · `5_1_8 Packet Capture with tcpdump` · `5_1_9 Packet Analysis with Wireshark` · `5_1_10 Wire-Level Troubleshooting Scenarios` · `5_1_11 HTTP and TLS Inspection with curl and openssl` · `5_1_12 Firewall and NAT State Inspection` |
 
-### 4.3 Course `linux/` — `3 Domain 3 - Linux Systems Realization and Diagnostics` (32 lessons, expanded 14-11-2026)
+### 4.3 Course `linux/` — `3 Domain 3 - Linux Systems Realization and Diagnostics` (48 lessons, expanded 14-11-2026 and 05-12-2026)
 
-The 15 original items were renumbered when 17 DevOps administration items were added (old ID in brackets, `new` = new item). Modules 1, 2, 7, 8 are new; module order follows the linux README.
+The 15 original items were renumbered when 17 DevOps administration items were added on 14-11-2026 (old ID in brackets, `new` = new item). On 05-12-2026 the course was merged with the OS course (it is the hands-on half of Domain 1, and absorbed OS module 1_8) and expanded with 16 items for an infrastructure-engineer interview (`new2`). No Linux lesson existed yet, so nothing was renamed on disk. Module order follows the linux README.
 
 | Module folder | What the module teaches | Lesson files (old checklist ID in brackets) |
 | :--- | :--- | :--- |
-| `3_1 Linux Command-Line Foundations Filesystem Hierarchy and Packages` | Where things live on a Linux system, how the shell connects programs, how to search and transform text, and how software is installed. | `3_1_1 Filesystem Hierarchy Standard and Everything is a File` [new] · `3_1_2 Shell Fundamentals Pipes Redirection and Exit Codes` [new] · `3_1_3 Text Search and Processing with find grep sed awk` [new] · `3_1_4 Software Package Management with apt and dnf` [new] |
-| `3_2 Users Permissions and Remote Access` | Who a process runs as, how file permissions decide access, how to grant root safely, and how to run an SSH server securely. | `3_2_1 Users Groups and Linux Identity` [new] · `3_2_2 File Permissions Ownership and umask` [new] · `3_2_3 Special Permission Bits and sudo` [new] · `3_2_4 Remote Access with OpenSSH Server Administration` [new] |
-| `3_3 Process and Thread Implementation in the Linux Kernel` | How Linux represents processes and threads, how `clone()` creates them, what `ps` states mean, and how the scheduler picks tasks. | `3_3_1 Linux Process Representation task_struct` [3_1_1] · `3_3_2 Linux Thread Implementation clone and NPTL` [3_1_2] · `3_3_3 Linux Process States in Practice` [3_1_3] · `3_3_4 Linux CPU Scheduler CFS and EEVDF` [3_1_4] |
+| `3_1 Linux Command-Line Foundations Filesystem Hierarchy and Packages` | Where things live on a Linux system, how the shell connects programs, how to script and move data, and how software is installed, including offline. | `3_1_1 Filesystem Hierarchy Standard and Everything is a File` [new] · `3_1_2 Shell Fundamentals Pipes Redirection Exit Codes and Job Control` [new] · `3_1_3 Text Search and Processing with find grep sed awk` [new] · `3_1_4 Software Package Management with apt and dnf` [new] · `3_1_5 Bash Scripting for Automation` [new2] · `3_1_6 Archiving Compression and Data Transfer` [new2] · `3_1_7 Package Repositories Mirrors and Offline Installs` [new2] |
+| `3_2 Users Permissions and Remote Access` | Who a process runs as, how permissions and ACLs decide access, how identity is centralized, how to grant privilege safely, and how to run an SSH server. | `3_2_1 Users Groups and Linux Identity` [new] · `3_2_2 File Permissions Ownership and umask` [new] · `3_2_3 Special Permission Bits and sudo` [new] · `3_2_4 Remote Access with OpenSSH Server Administration` [new] · `3_2_5 POSIX ACLs and Shared Directories` [new2] · `3_2_6 PAM NSS and Centralized Identity with SSSD` [new2] · `3_2_7 Linux Capabilities` [new2] |
+| `3_3 Process and Thread Implementation in the Linux Kernel` | How Linux represents processes and threads, how `clone()` creates them, what `ps` states mean, and how the scheduler and priorities pick tasks. | `3_3_1 Linux Process Representation task_struct` [3_1_1] · `3_3_2 Linux Thread Implementation clone and NPTL` [3_1_2] · `3_3_3 Linux Process States in Practice` [3_1_3] · `3_3_4 Linux CPU Scheduler CFS EEVDF and Priorities` [3_1_4] |
 | `3_4 Linux Signals and Inter-Process Communication` | How the kernel notifies processes, and the ways processes exchange data. | `3_4_1 Linux Signals in Detail` [3_2_1] · `3_4_2 Inter-Process Communication on Linux` [3_2_2] |
-| `3_5 Linux Virtual Memory and the proc Subsystem` | Reading memory state from `/proc`, the page cache, swap and swappiness, overcommit, and the OOM killer. | `3_5_1 Virtual Memory in the proc Filesystem` [3_3_1] · `3_5_2 Swap Swappiness and the OOM Killer` [new] |
-| `3_6 Virtual Filesystem and Storage Internals` | VFS, the Ext4 on-disk layout, inodes and links, file descriptors and limits, and attaching disks with `mount` and `fstab`. | `3_6_1 Virtual Filesystem and Ext4 Layout` [3_4_1] · `3_6_2 Linux File Descriptors and Limits` [3_4_2] · `3_6_3 Block Devices Mounting and fstab` [new] |
-| `3_7 Boot Process systemd and Logging` | How a Linux machine gets from firmware to a running service, how systemd manages services, where logs go, and how jobs are scheduled. | `3_7_1 Linux Boot Process from Firmware to PID 1` [new] · `3_7_2 systemd Units and systemctl` [new] · `3_7_3 Logging with journald and journalctl` [new] · `3_7_4 Scheduled Jobs with cron and systemd Timers` [new] |
+| `3_5 Linux Virtual Memory and the proc Subsystem` | Reading memory state from `/proc`, swap and the OOM killer, page cache writeback, huge pages and NUMA. | `3_5_1 Virtual Memory in the proc Filesystem` [3_3_1] · `3_5_2 Swap Swappiness and the OOM Killer` [new] · `3_5_3 Page Cache Writeback Huge Pages and NUMA` [new2] |
+| `3_6 Virtual Filesystem and Storage Internals` | VFS, inodes and the ext4 layout (absorbing OS 1_8), file descriptors and limits, attaching disks, special mounts, quotas, and how devices appear through udev. | `3_6_1 Virtual Filesystem Inodes and Ext4 Layout` [3_4_1 + OS 1_8_1, 1_8_2] · `3_6_2 Linux File Descriptors and Limits` [3_4_2] · `3_6_3 Block Devices Mounting and fstab` [new] · `3_6_4 Special Mounts tmpfs Bind Mounts Loop Devices and autofs` [new2] · `3_6_5 Disk Quotas` [new2] · `3_6_6 Devices sysfs and udev` [new2] |
+| `3_7 Boot Process systemd and Logging` | How a machine gets from firmware to a running service, how systemd manages services, where logs go, how jobs are scheduled, and how to change and repair the boot path. | `3_7_1 Linux Boot Process from Firmware to PID 1` [new] · `3_7_2 systemd Units and systemctl` [new] · `3_7_3 Logging with journald rsyslog and logrotate` [new] · `3_7_4 Scheduled Jobs with cron and systemd Timers` [new] · `3_7_5 GRUB Kernel Command Line and initramfs` [new2] · `3_7_6 Kernel Modules sysctl and Kernel Updates` [new2] · `3_7_7 Rescue Mode and Boot Troubleshooting` [new2] |
 | `3_8 Resource Control with cgroups and Namespaces` | How the kernel limits what a group of processes may use (cgroups v2) and what it may see (namespaces): the primitives under containers. | `3_8_1 Control Groups v2` [new] · `3_8_2 Linux Namespaces` [new] |
-| `3_9 Practical Linux Diagnostics and Performance Toolkit` | The day-to-day tools for finding CPU, memory, disk, syscall, and kernel problems, and how to combine them in real incidents. | `3_9_1 Core Linux Process Commands` [3_5_1] · `3_9_2 Memory and Swap Inspection CLI` [3_5_2] · `3_9_3 Disk and Storage Inspection CLI` [3_5_3] · `3_9_4 System Call Tracing with strace` [3_5_4] · `3_9_5 Open File and Socket Inspection with lsof` [3_5_5] · `3_9_6 Kernel Ring Buffer with dmesg` [3_5_6] · `3_9_7 Linux Troubleshooting Scenarios` [new] |
+| `3_9 Practical Linux Diagnostics and Performance Toolkit` | The day-to-day tools for finding CPU, memory, disk, syscall, and kernel problems, deeper profiling and crash analysis, and how to combine them in real incidents. | `3_9_1 Core Linux Process Commands` [3_5_1] · `3_9_2 Memory and Swap Inspection CLI` [3_5_2] · `3_9_3 Disk and Storage Inspection CLI` [3_5_3] · `3_9_4 System Call Tracing with strace` [3_5_4] · `3_9_5 Open File and Socket Inspection with lsof` [3_5_5] · `3_9_6 Kernel Ring Buffer with dmesg` [3_5_6] · `3_9_7 CPU Load Pressure Stall Information and Historical Metrics` [new2] · `3_9_8 Profiling and Tracing with perf and eBPF Tools` [new2] · `3_9_9 Crash Dumps Core Dumps and Hung Tasks` [new2] · `3_9_10 Linux Troubleshooting Scenarios` [new, was 3_9_7] |
 
-Overlap rules: the SSH protocol, port forwarding, firewalls and network commands belong to Domains 2 and 5 (`2_7_5`, `2_8`, `5_1`). `3_2_4` teaches only `sshd` administration and links to `2_7_5`. `3_9_7` may use `ss` but links to `5_1_3` for its details.
+Overlap rules:
+- The SSH protocol, port forwarding, firewalls and network commands belong to Domains 2 and 5 (`2_7_5`, `2_8`, `5_1`). `3_2_4` teaches only `sshd` administration and links to `2_7_5`. `3_9_10` may use `ss` but links to `5_1_3` for its details.
+- **OS theory links (merge rule)**: every Linux lesson links back with a relative link to the OS lesson it implements, using the "Lộ Trình Gộp OS + Linux" table in `cloud_devops_basic/linux/README.md` (for example 3_3_3 → 1_2_2, 3_3_4 → 1_6_7, 3_5_3 → 1_7_4, 3_9_10 → 1_7_7). It re-explains the theory in at most two sentences.
+- `3_6_1` owns inodes, indirect pointers vs extents, and allocation methods (from OS 1_8). Disk scheduling algorithms are not taught here; the Linux I/O schedulers are taught in the infrastructure track (`infra` 10_1_1).
+- Owned by the infrastructure track (`cloud_devops_basic/infra/`, plan `cloud_devops_basic-infra-plan.md`), so Linux lessons only link by ID: LVM, RAID and filesystem choice (10_1, 10_2), NFS server and iSCSI (10_4), NetworkManager, bonding and bridges (13_1), chrony (13_5_4), Podman services (12_4), SELinux, firewalld, auditd, LUKS, patching and SSH hardening (15_1). `3_6_4` teaches autofs only as a client of an NFS export.
+- `3_2_7` teaches capabilities on the host; container capability dropping is in `6_1_7` (link).
 
 ### 4.4 Course `windows/` — `4 Domain 4 - Windows Systems Realization and Diagnostics` (22 lessons, expanded 14-11-2026)
 
@@ -163,6 +169,12 @@ These are statements in the course READMEs (or areas where they are easy to get 
 | 3_6 | `ulimit -n` is a "per-shell limit" | `RLIMIT_NOFILE` is a per-process soft/hard limit inherited by children (`getrlimit(2)`); services get it from systemd `LimitNOFILE=`. |
 | 3_7 | cron behaviour (environment, `/etc/cron.d` format) | Implementations differ (cronie, Debian cron). State which one, or teach from `crontab(5)` of the named implementation. |
 | 3_8 | cgroups v2 is in use | Hosts can run cgroup v1 or hybrid mode. Show how to check (`stat -fc %T /sys/fs/cgroup`) and state the version. |
+| 3_5 | Database vendors recommend disabling Transparent Huge Pages; `drop_caches` is safe | Vendor advice differs by product and version. Teach from `docs.kernel.org` (`transhuge`, `sysctl/vm`) and cite any vendor advice as vendor-specific. |
+| 3_6 | XFS quotas must be enabled as mount options, not with `quotaon` | Check `xfs_quota(8)` and the kernel XFS docs; ext4 differs. |
+| 3_7 | `grubby` and Boot Loader Spec entries on RHEL vs `update-grub` on Debian/Ubuntu | Distro and version dependent. State the distro and version for every command. |
+| 3_7 | Root password reset with `rd.break` | The recommended method differs across RHEL versions. Check `docs.redhat.com` for the named version, and `dracut.cmdline(7)`. |
+| 3_9 | Pressure Stall Information is available on every kernel | PSI arrived in a specific kernel version and can be disabled at build or boot time. Check `docs.kernel.org/accounting/psi.html`. |
+| 3_9 | eBPF tool names and package names (`bcc-tools`, `bpfcc-tools`, `bpftrace`) | Package names differ by distro. State the distro. |
 | 3_9 | `iostat` `%util` read as "disk saturation percentage" | For devices that serve requests in parallel (SSD, NVMe, RAID), `%util` near 100% does not mean saturation. Check `iostat(1)`. |
 | 4_1 | Boot chain after the kernel (`smss.exe` → session processes → `services.exe`, `lsass.exe`, `winlogon.exe`) | Prove each step on Microsoft Learn. *Windows Internals* is cite-only. |
 | 4_2 | PowerShell examples without an edition | Some cmdlets exist only in Windows PowerShell 5.1 (for example `Get-EventLog`). State 5.1 or 7.x for every example. |
@@ -259,11 +271,11 @@ A Definition of Done (DoD) item is a **gate**: every item must hold, or the unit
 
 ### 9.1 Phase 0 DoD
 - [ ] The checker exits `0` on `cloud_devops_basic`.
-- [ ] The domain item counts are 45 / 33 / 15 / 10 / 10, the total is 113, and the tracker, headings, and progress values agree.
+- [ ] The domain item counts are 45 / 33 / 15 / 10 / 10, the total is 113, and the tracker, headings, and progress values agree. (Historical Phase 0 target. Current counts after 05-12-2026: 42 / 43 / 48 / 22 / 12, total 167.)
 - [ ] Domain 3 and Domain 4 IDs match the mapping in sections 4.3 and 4.4 exactly.
 - [ ] The learner's decision on the section 7 Classical OS theory source is recorded in the run report.
 
-### 9.2 Lesson DoD (each of the 154 lesson files)
+### 9.2 Lesson DoD (each of the 167 lesson files)
 **Structure**
 - [ ] The file exists at the exact path and name from sections 1 and 4.
 - [ ] The metadata header is complete, and the checklist link resolves.
@@ -287,7 +299,7 @@ A Definition of Done (DoD) item is a **gate**: every item must hold, or the unit
 - [ ] The verifier's coverage-gap list contains no sub-point of the checklist item.
 - [ ] Every section 5 claim that belongs to this lesson is resolved: taught as the source states it, or removed. The resolution is recorded in the run report.
 
-### 9.3 Module DoD (each of the 33 modules)
+### 9.3 Module DoD (each of the 32 modules)
 - [ ] Every lesson in the module meets 9.2.
 - [ ] The module `README.md` exists, follows template 6.3, links to every lesson, adds no new technical fact, and has a verifier `PASS`.
 - [ ] The module's items are marked `[x]` in `CHECKLIST.md`, and the counters are correct (the checker exits `0`).
@@ -295,10 +307,10 @@ A Definition of Done (DoD) item is a **gate**: every item must hold, or the unit
 - [ ] The teacher delivered the lesson to the learner and posted the final report with metrics.
 
 ### 9.4 Initiative DoD (whole course)
-- [ ] All 33 modules meet 9.3: 154 lesson files and 33 module READMEs.
-- [ ] `CHECKLIST.md` shows `154 / 154` and `100%`.
+- [ ] All 32 modules meet 9.3: 167 lesson files and 32 module READMEs.
+- [ ] `CHECKLIST.md` shows `167 / 167` and `100%`.
 - [ ] `check_curriculum.py cloud_devops_basic --online` exits `0`.
-- [ ] All 24 claims in section 5 are resolved and listed with their sources in a final summary.
+- [ ] All 30 claims in section 5 are resolved and listed with their sources in a final summary.
 
 ### 9.5 Run Metrics (reported every run, non-blocking)
 
@@ -310,7 +322,7 @@ A Definition of Done (DoD) item is a **gate**: every item must hold, or the unit
 | Research re-dispatches | Research tasks sent back at G1 or G2 | Report only |
 | Claim counts | Total / PASS / FAIL found / UNVERIFIED per lesson | FAIL found → 0 after fixes |
 | UNVERIFIED ratio | UNVERIFIED claims / total claims, per lesson and per module | ≤ 10% |
-| Flagged-claim resolution | Section 5 claims resolved / 24 | 24 / 24 by the end |
+| Flagged-claim resolution | Section 5 claims resolved / 30 | 30 / 30 by the end |
 | Checker result | Exit code, errors, warnings | Exit 0, 0 errors |
 
 If a metric misses its target for 2 modules in a row, the teacher raises it with the learner. For example, a low first-pass rate means research or writing quality needs attention.

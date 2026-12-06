@@ -1,5 +1,7 @@
 @teacher-orchestrator
 
+<!-- 05-12-2026: lesson runs now use .agents/plans/cloud_devops_basic-missing-lessons-prompt.md (author only, no verifier). The remaining container lessons are 6_2_5 to 6_2_11. This file still describes the verifier flow; for LAB runs, skip its verifier steps (G2-G4) unless the learner asks for a verification. -->
+
 RUN: 6_5
 <!-- One RUN per NEW conversation. Change only this value, in this order:
      Lessons: 6_3  6_5:1-6  6_5:7-11  6_6:1-6  6_6:7-11  6_8  6_4  6_7:1-5  6_7:6-10

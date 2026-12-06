@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_2 Process Management and Anatomy  
 > **Chủ đề**: Cơ chế chuyển đổi ngữ cảnh: Bản chất tầng thấp, chi phí trực tiếp và gián tiếp, kỹ thuật giám sát trên Linux  
 > **Trạng thái**: Verified (WRITE-CDB-1_2_6, 14-11-2026)  
-> **Checklist đối chiếu**: [1_2_6](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_2_6](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -269,3 +269,6 @@ Trong vận hành hạ tầng Cloud, Kubernetes và các dịch vụ quy mô l�
 - [OSTEP Chapter 19: Paging: Faster Translations (TLBs)](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf) - Giáo trình *Operating Systems: Three Easy Pieces*, trình bày chi tiết về chi phí xả sạch TLB khi chuyển đổi không gian địa chỉ và cơ chế gắn nhãn ASID/PCID.
 - [Linux Manual Pages: vmstat(8)](https://man7.org/linux/man-pages/man8/vmstat.8.html) - Hướng dẫn chính thức về tiện ích `vmstat`, đặc tả trường `cs` theo dõi tần suất chuyển đổi ngữ cảnh toàn hệ thống mỗi giây.
 - [Linux Manual Pages: pidstat(1)](https://man7.org/linux/man-pages/man1/pidstat.1.html) - Hướng dẫn chính thức về tiện ích `pidstat`, định nghĩa chi tiết hai cơ chế chuyển đổi ngữ cảnh tự nguyện (`cswch/s`) và cưỡng bức (`nvcswch/s`).
+
+---
+👉 **Bài tiếp theo**: [1_3_1 Process vs Thread](<../1_3 Thread Management and Multithreading/1_3_1 Process vs Thread.md>)

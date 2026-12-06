@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_7 Memory Management and Virtual Memory  
-> **Checklist đối chiếu**: [1_7_2](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_7_2](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -321,3 +321,6 @@ Chính vì những hạn chế bế tắc không thể vượt qua của cơ ch�
 - [OSTEP Chapter 18: Paging: Introduction](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf) - Giải thích lý do kiến trúc phân trang ra đời để xóa bỏ phân mảnh ngoại vi.
 - [Linux Kernel Documentation - Memory Management Overview](https://docs.kernel.org/admin-guide/sysctl/vm.html) - Tài liệu chính thức về quản lý bộ nhớ và thông số hệ thống trong nhân Linux.
 - [Linux Kernel Documentation - /proc/buddyinfo](https://www.kernel.org/doc/Documentation/vm/numa) - Đặc tả kỹ thuật theo dõi phân mảnh bộ nhớ vật lý của Buddy Allocator.
+
+---
+👉 **Bài tiếp theo**: [1_7_3 Paging Architecture](<./1_7_3 Paging Architecture.md>)

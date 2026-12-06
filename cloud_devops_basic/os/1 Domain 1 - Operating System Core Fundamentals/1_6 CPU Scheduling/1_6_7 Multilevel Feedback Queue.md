@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_6 CPU Scheduling  
-> **Checklist đối chiếu**: [1_6_7](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_6_7](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -362,3 +362,6 @@ Một sự nhầm lẫn phổ biến của sinh viên và kỹ sư phần mềm 
 - [Linux Kernel Documentation: CFS Scheduler](https://docs.kernel.org/scheduler/sched-design-CFS.html) - Tài liệu kiến trúc chính thức từ Linux Kernel Documentation mô tả chi tiết thiết kế Completely Fair Scheduler (CFS) và giải thích tại sao Linux không dùng MLFQ.
 - [Linux Kernel Documentation: EEVDF Scheduler](https://docs.kernel.org/scheduler/sched-eevdf.html) - Tài liệu kiến trúc bộ điều phối EEVDF chính thức của Linux Kernel.
 - [Linux Programmer's Manual: sched(7)](https://man7.org/linux/man-pages/man7/sched.7.html) - Tổng quan chính thức về các chính sách lập lịch `SCHED_OTHER`, `SCHED_BATCH`, `SCHED_FIFO`, `SCHED_RR` trên nhân Linux.
+
+---
+👉 **Bài tiếp theo**: [1_7_1 Logical vs Physical Address Space and the MMU](<../1_7 Memory Management and Virtual Memory/1_7_1 Logical vs Physical Address Space and the MMU.md>)

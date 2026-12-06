@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_6 CPU Scheduling  
-> **Checklist đối chiếu**: [1_6_4](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_6_4](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -302,3 +302,6 @@ int main(void) {
 - [OSTEP Chapter 7: Scheduling: Introduction](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) - Phân tích chi tiết tính tối ưu của SJF, biến thể STCF/SRTF và nhược điểm Starvation.
 - [Corbató et al. (1968) - An Experimental Time-Sharing System](https://dl.acm.org/doi/10.1145/1460833.1460871) - Tài liệu lịch sử đặt nền móng cho các giải thuật điều phối chia sẻ thời gian và chiếm dụng.
 - [Linux Kernel Documentation - CFS Scheduler](https://docs.kernel.org/scheduler/sched-design-CFS.html) - Tổng quan thiết kế bộ điều phối Completely Fair Scheduler trong nhân Linux.
+
+---
+👉 **Bài tiếp theo**: [1_6_5 Priority Scheduling and Aging](<./1_6_5 Priority Scheduling and Aging.md>)

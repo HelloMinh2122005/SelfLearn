@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_6 CPU Scheduling  
-> **Checklist đối chiếu**: [1_6_5](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_6_5](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -378,3 +378,6 @@ chrt -p 84521
 - [Linux User's Manual: nice(1)](https://man7.org/linux/man-pages/man1/nice.1.html) - Hướng dẫn sử dụng tiện ích dòng lệnh `nice` để khởi tạo tiến trình với mức độ ưu tiên điều chỉnh.
 - [Linux User's Manual: renice(1)](https://man7.org/linux/man-pages/man1/renice.1.html) - Hướng dẫn sử dụng lệnh `renice` điều chỉnh độ ưu tiên động của tiến trình đang chạy.
 - [Linux User's Manual: chrt(1)](https://man7.org/linux/man-pages/man1/chrt.1.html) - Hướng dẫn tra cứu và thiết lập thuộc tính điều phối thời gian thực (Real-Time attributes) trên Linux.
+
+---
+👉 **Bài tiếp theo**: [1_6_6 Round Robin Scheduling](<./1_6_6 Round Robin Scheduling.md>)

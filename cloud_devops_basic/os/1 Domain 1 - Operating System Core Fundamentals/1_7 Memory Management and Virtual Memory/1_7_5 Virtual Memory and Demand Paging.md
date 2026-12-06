@@ -370,3 +370,6 @@ Linux 6.8.0 (cloud-node-1)      11/14/2026      _x86_64_        (8 CPU)
 - [Linux Programmer's Manual: mmap(2)](https://man7.org/linux/man-pages/man2/mmap.2.html) - Tài liệu giao diện lập trình hệ thống Linux chuẩn cho hàm tạo ánh xạ trang nhớ ảo, cờ `MAP_ANONYMOUS` và `MAP_POPULATE`.
 - [Linux Programmer's Manual: getrusage(2)](https://man7.org/linux/man-pages/man2/getrusage.2.html) - Đặc tả kỹ thuật đọc các chỉ số thống kê tiêu thụ tài nguyên của tiến trình, đo lường `ru_minflt` và `ru_majflt`.
 - [Linux Programmer's Manual: mlock(2)](https://man7.org/linux/man-pages/man2/mlock.2.html) - Cẩm nang các lời gọi hệ thống khóa trang nhớ vật lý `mlock`, `mlockall` để vô hiệu hóa hiện tượng Demand Paging cho ứng dụng thời gian thực.
+
+---
+👉 **Bài tiếp theo**: [1_7_6 Page Replacement Algorithms](<./1_7_6 Page Replacement Algorithms.md>)

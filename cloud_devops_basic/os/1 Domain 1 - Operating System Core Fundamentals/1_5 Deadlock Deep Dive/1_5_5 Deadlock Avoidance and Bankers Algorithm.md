@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_5 Deadlock Deep Dive  
-> **Checklist đối chiếu**: [1_5_5](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_5_5](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -547,3 +547,6 @@ Mặc dù không nằm trong OS Kernel, tư tưởng của Banker's Algorithm l�
 - [Edsger W. Dijkstra (1965) EWD 108: Een algorithme ter voorkoming van de dodelijke omarming](https://www.cs.utexas.edu/~EWD/ewd01xx/EWD108.PDF) - Văn bản toán học gốc của Dijkstra khai sinh Thuật toán Kẻ Cho Vay (Banker's Algorithm).
 - [Edsger W. Dijkstra (1965) EWD 123: Cooperating Sequential Processes](https://www.cs.utexas.edu/~EWD/ewd01xx/EWD123.PDF) - Chuyên khảo kinh điển giải thích chi tiết cơ chế phân bổ tài nguyên, trạng thái an toàn và thuật toán tránh bế tắc (Mục 6.1, trang 30-34).
 - [OSTEP Chapter 32: Concurrency Bugs (Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau)](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf) - Giáo trình hệ điều hành chuẩn mực phân tích kỹ thuật tránh bế tắc thông qua lập lịch và các hạn chế trong thực tế.
+
+---
+👉 **Bài tiếp theo**: [1_5_6 Deadlock Detection and Recovery](<./1_5_6 Deadlock Detection and Recovery.md>)

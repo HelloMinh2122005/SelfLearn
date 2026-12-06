@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_4 Process Synchronization and Concurrency  
 > **Chủ đề**: Điều kiện tranh định (Race Conditions), Miền găng (Critical Sections) và cơ chế loại trừ tương hỗ trong môi trường đồng thời  
 > **Trạng thái**: Draft (WRITE-CDB-1_4_1, 14-11-2026)  
-> **Checklist đối chiếu**: [1_4_1](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_4_1](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -375,3 +375,6 @@ Trong các hệ thống Cloud và Microservices phân tán có lưu lượng tru
 - [Linux Manual Pages: pthreads(7)](https://man7.org/linux/man-pages/man7/pthreads.7.html) - Đặc tả kỹ thuật chuẩn POSIX Threads từ Linux man-pages project, mô tả mô hình đồng bộ hóa bộ nhớ chia sẻ và các công cụ đồng bộ nguyên thủy.
 - [Linux Manual Pages: pthread_mutex_lock(3p)](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html) - Hướng dẫn chuẩn POSIX về hàm `pthread_mutex_lock` và `pthread_mutex_unlock`, định nghĩa thuộc tính loại trừ tương hỗ (Mutual Exclusion).
 - [Microsoft Learn: User Mode and Kernel Mode](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode) - Tài liệu kiến trúc phân tầng đặc quyền thực thi phần cứng CPU giữa User Mode và Kernel Mode từ Microsoft Learn.
+
+---
+👉 **Bài tiếp theo**: [1_4_2 The Three Critical Section Requirements](<./1_4_2 The Three Critical Section Requirements.md>)

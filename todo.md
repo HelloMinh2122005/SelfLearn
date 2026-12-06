@@ -8,8 +8,8 @@ Thứ 2:
 - [ ] 6_8
 
 Thứ 3:
-- [ ] os
-- [ ] network
+- [x] os
+- [x] network
 - [ ] kafka
 - [ ] elastic search
 - [ ] ansible

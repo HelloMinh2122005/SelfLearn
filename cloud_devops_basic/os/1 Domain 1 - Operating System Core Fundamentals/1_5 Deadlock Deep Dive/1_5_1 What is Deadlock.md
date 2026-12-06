@@ -3,7 +3,7 @@
 > **Khóa học**: Cloud & DevOps Cơ Bản  
 > **Phân nhóm**: Domain 1 - Operating System Core Fundamentals  
 > **Chủ đề**: 1_5 Deadlock Deep Dive  
-> **Checklist đối chiếu**: [1_5_1](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_5_1](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 > **Trạng thái**: Hoàn thành  
 
 ---
@@ -393,3 +393,6 @@ cat /proc/$PID/task/84522/wchan
 - [Linux Programmer's Manual: ps(1)](https://man7.org/linux/man-pages/man1/ps.1.html) - Hướng dẫn tra cứu cờ tiến trình, trạng thái `Sl` và trường `wchan` của lệnh `ps` trên Linux.
 - [Linux Programmer's Manual: futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html) - Đặc tả kỹ thuật syscall `futex` (Fast Userspace Mutex) điều khiển cơ chế ngủ/đánh thức luồng trên Linux Kernel.
 - [Linux Programmer's Manual: pthread_mutex_lock(3p)](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html) - Đặc tả chuẩn POSIX cho cơ chế khóa loại trừ tương hỗ luồng.
+
+---
+👉 **Bài tiếp theo**: [1_5_2 The Four Coffman Conditions](<./1_5_2 The Four Coffman Conditions.md>)

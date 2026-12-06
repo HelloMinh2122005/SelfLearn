@@ -1,5 +1,7 @@
 @teacher-orchestrator
 
+<!-- 05-12-2026: SUPERSEDED. Use .agents/plans/cloud_devops_basic-missing-lessons-prompt.md for Linux (3_x) and Windows (4_x). This file still describes the old researcher/writer/verifier flow, kept only as history. -->
+
 RUN: 3_1
 <!-- One RUN per NEW conversation. Change only this value, in this order:
      Linux:   3_1 3_2 3_3 3_4 3_5 3_6 3_7 3_8 3_9

@@ -4,7 +4,7 @@
 > **Phân nhóm**: 1 Domain 1 - Operating System Core Fundamentals › 1_3 Thread Management and Multithreading  
 > **Chủ đề**: Các mô hình đa luồng (Multithreading Models): Many-to-One, One-to-One, Many-to-Many và bản chất lập lịch Goroutine tầng người dùng  
 > **Trạng thái**: Draft (WRITE-CDB-1_3_3, 14-11-2026)  
-> **Checklist đối chiếu**: [1_3_3](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-45-items)  
+> **Checklist đối chiếu**: [1_3_3](../../../CHECKLIST.md#domain-1-operating-system-core-fundamentals-42-items)  
 
 ---
 
@@ -431,3 +431,6 @@ phandinh    5200    2105    5200     9 0 14:31 pts/0    00:00:00 ./goroutine_mn_
 - [Linux Manual Pages: clone(2)](https://man7.org/linux/man-pages/man2/clone.2.html) - Tài liệu System Call `clone(2)` của Linux Kernel, giải thích cờ `CLONE_THREAD` và sự thống nhất của Thread Group.
 - [Go Language Source Code: src/runtime/proc.go](https://go.dev/src/runtime/proc.go) - Tài liệu mã nguồn chính thức của ngôn ngữ Go, mô tả chi tiết kiến trúc bộ lập lịch M:N (mô hình G, M, P) ở không gian người dùng.
 - [Microsoft Learn: User Mode and Kernel Mode](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode) - Tài liệu giải thích kiến trúc phân tách đặc quyền thực thi phần cứng giữa User Mode và Kernel Mode từ Microsoft Learn.
+
+---
+👉 **Bài tiếp theo**: [1_4_1 Race Conditions and Critical Sections](<../1_4 Process Synchronization and Concurrency/1_4_1 Race Conditions and Critical Sections.md>)
