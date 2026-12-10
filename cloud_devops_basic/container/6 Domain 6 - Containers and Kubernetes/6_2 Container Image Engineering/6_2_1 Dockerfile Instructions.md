@@ -30,6 +30,8 @@ Hai điểm cần nhớ:
 - `ADD` và `COPY` **giống nhau về chức năng nhưng phục vụ mục đích hơi khác**. <!-- ev: R1.5 --> Hãy đọc mục "ADD or COPY" của trang best practices để chọn đúng.
 - `EXPOSE` **không thực sự publish** cổng; nó chỉ là tài liệu. <!-- ev: R1.9 --> Publish cổng là việc của `-p` lúc chạy (xem [6_1_9](<../6_1 Container Fundamentals/6_1_9 Container Networking Basics.md>)).
 
+> 💡 **Bài đọc thêm chuyên sâu**: `FROM` thực sự làm gì (base image, tag/digest, nhiều stage, `ARG` trước `FROM`) và `RUN` chạy ở đâu, giữ lại gì, vì sao xóa file ở `RUN` sau không làm image nhỏ đi, kèm hai lab đã chạy thật: [6_2_1_1 FROM and RUN Deep Dive](<./6_2_1_1 FROM and RUN Deep Dive.md>).
+
 ### 1.2 `ENV` Và `ARG`
 
 | | `ENV` | `ARG` |

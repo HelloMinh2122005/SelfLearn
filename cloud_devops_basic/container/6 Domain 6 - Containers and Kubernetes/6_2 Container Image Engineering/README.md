@@ -69,7 +69,7 @@ flowchart LR
 ### 6_2_8 Registry
 - [ ] Docker Hub, GitLab Container Registry, GHCR, Harbor, registry của cloud (ECR, ACR).
 - [ ] `login`, `tag`, `push`, `pull`; API phân phối OCI (`/v2/<name>/tags/list`, `/v2/<name>/manifests/<ref>`).
-- [ ] Registry không có TLS: Docker cho phép `localhost` mặc định; Podman cần `--tls-verify=false` hoặc cấu hình `registries.conf`.
+- [ ] Registry không có TLS: Docker tự coi registry trên địa chỉ loopback (127.0.0.0/8) là insecure, nhưng tài liệu `dockerd` khuyên không dựa vào hành vi này; với registry khác cần khai báo `insecure-registries`. Podman cần `--tls-verify=false` hoặc `insecure = true` trong `registries.conf`.
 - [ ] Giới hạn tốc độ pull của Docker Hub, mirror/proxy cache để CI không bị chặn.
 - [ ] Kubernetes kéo image từ registry riêng bằng `imagePullSecrets`.
 
@@ -84,6 +84,24 @@ flowchart LR
 ### 6_2_11 Build Image Trong CI
 - [ ] Docker-in-Docker (cần runner privileged) vs công cụ build không cần daemon (Buildah, BuildKit rootless): đánh đổi về bảo mật.
 - [ ] Liên hệ [6_6 GitLab CI-CD and Release Strategies](<../6_6 GitLab CI-CD and Release Strategies/README.md>).
+
+---
+
+## 📂 Bài Học Chi Tiết (Lessons)
+
+| Bài | Mục tiêu một dòng | Trạng thái |
+| :--- | :--- | :--- |
+| [6_2_1 Dockerfile Instructions](<./6_2_1 Dockerfile Instructions.md>) | Các lệnh Dockerfile cốt lõi, `ENV` vs `ARG`, `ENTRYPOINT` vs `CMD`, exec form vs shell form, `HEALTHCHECK`, nhãn OCI | Draft (WRITE-CTR-6_2_1, 16-11-2026) |
+| [6_2_2 Build Context and dockerignore](<./6_2_2 Build Context and dockerignore.md>) | Build context ảnh hưởng tốc độ build và an toàn; `.dockerignore` / `.containerignore` | Draft (WRITE-CTR-6_2_2, 16-11-2026) |
+| [6_2_3 Layer Caching](<./6_2_3 Layer Caching.md>) | Cache theo layer, thứ tự lệnh, `ARG` và cache, cache mount, cache trong CI | Draft (WRITE-CTR-6_2_3, 16-11-2026) |
+| [6_2_4 Multi-Stage Builds for Java](<./6_2_4 Multi-Stage Builds for Java.md>) | Tách stage build (Maven + JDK) khỏi stage chạy (JRE), `COPY --from`, `--target`, heap JVM trong container | Draft (WRITE-CTR-6_2_4, 16-11-2026) |
+| [6_2_5 Choosing a Base Image](<./6_2_5 Choosing a Base Image.md>) | Chọn, ghim và làm mới base image cho image Java: libc, công cụ debug, nhịp vá lỗi | Đã viết (WRITE-CTR-6_2_5, 10-12-2026) |
+| [6_2_6 Image Security](<./6_2_6 Image Security.md>) | Image chạy với quyền tối thiểu, không chứa secret, chứng minh được nội dung và nguồn gốc (scan, SBOM, chữ ký) | Đã viết (WRITE-CTR-6_2_6, 10-12-2026) |
+| [6_2_7 Tags Digests and Versioning](<./6_2_7 Tags Digests and Versioning.md>) | Tag (ghi đè được) vs digest (bất biến), chiến lược tag, build once / deploy many, ghim digest khi deploy | Đã viết (WRITE-CTR-6_2_7, 10-12-2026) |
+| [6_2_8 Container Registries](<./6_2_8 Container Registries.md>) | Registry lưu gì, luồng pull/push OCI Distribution API, xác thực, registry không TLS, rate limit và mirror, `imagePullSecrets` | Đã viết (WRITE-CTR-6_2_8, 10-12-2026) |
+| [6_2_9 Multi-Architecture Images](<./6_2_9 Multi-Architecture Images.md>) | Một tag cho cả `amd64` và `arm64` (image index), client chọn platform, build đa kiến trúc bằng Podman và Docker Buildx | Đã viết (WRITE-CTR-6_2_9, 10-12-2026) |
+| [6_2_10 Compose for Local Development](<./6_2_10 Compose for Local Development.md>) | Chạy app cùng PostgreSQL, Kafka cục bộ từ `compose.yaml`; `docker compose` vs `podman compose`; khi nào cần Kubernetes | Đã viết (WRITE-CTR-6_2_10, 10-12-2026) |
+| [6_2_11 Building Images in CI](<./6_2_11 Building Images in CI.md>) | Đánh đổi khi build image trong CI: mount Docker socket, Docker-in-Docker, builder rootless; cache qua registry; chuyển digest sang deploy | Đã viết (WRITE-CTR-6_2_11, 10-12-2026) |
 
 ---
 
