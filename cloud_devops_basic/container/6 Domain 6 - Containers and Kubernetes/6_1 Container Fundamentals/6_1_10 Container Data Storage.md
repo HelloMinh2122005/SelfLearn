@@ -27,6 +27,56 @@ Từ [6_1_4](<./6_1_4 Images Layers and Overlay Filesystem.md>): dữ liệu ghi
 - Khi dùng volume, một thư mục **mới** được tạo trong vùng lưu trữ của Docker trên máy chủ, thay vì dùng một thư mục có sẵn của bạn. <!-- ev: R10.4 -->
 - Podman: `-v SOURCE-VOLUME:/CONTAINER-DIR` mount named volume vào container; **nếu chưa có volume đó, Podman tạo mới**. `-v /HOST-DIR:/CONTAINER-DIR` thì tạo bind mount. <!-- ev: R10.9 -->
 
+#### 1.2.1 Hiểu Sai Thường Gặp: "Volume = Lớp Ghi Không Bị Xóa"
+
+Đây là cách hiểu **sai**. Volume **không** ghi lên lớp ghi. Dữ liệu ghi vào volume **đi vòng qua lớp ghi** và xuống thẳng filesystem của máy chủ:
+
+- Ghi vào lớp ghi phải đi qua **storage driver**, lớp quản lý union filesystem ([6_1_4](<./6_1_4 Images Layers and Overlay Filesystem.md>)). <!-- ev: R10.16 -->
+- Docker nói rõ: lớp trừu tượng này làm giảm hiệu năng so với volume, **vì volume ghi trực tiếp vào filesystem máy chủ**. <!-- ev: R10.17 -->
+- Vì vậy volume **không làm tăng kích thước container** dùng nó. <!-- ev: R10.18 --> Nếu volume nằm trong lớp ghi thì kích thước container phải tăng.
+
+#### 1.2.2 Volume Hoạt Động Thế Nào: Một Mount Đè Lên Một Đường Dẫn
+
+Ôn lại [6_1_4_1](<./6_1_4_1 How Linux Manages Files.md>): Linux có **một cây thư mục duy nhất**, và mỗi nhánh của cây có thể do một filesystem khác nhau phục vụ (mount). Container nhìn thấy một cây như vậy trong **mount namespace** riêng:
+
+| Đường dẫn trong container | Do ai phục vụ | Dữ liệu thực sự nằm ở |
+| :--- | :--- | :--- |
+| `/` (và `/etc`, `/root`, `/app`...) | `overlay` = các layer image (chỉ đọc) + **lớp ghi** | Lớp ghi: mất khi xóa container |
+| `/data` (mount volume vào đây) | **Một mount riêng**, đè lên `/data` | Một thư mục do runtime quản lý trên máy chủ |
+
+Khi process ghi `/data/a.txt`, kernel thấy đường dẫn này nằm dưới mount point `/data` nên chuyển nó sang filesystem của volume. Overlay **không hề nhìn thấy** file đó. Lab 4.1b kiểm chứng điều này bằng `/proc/mounts` và `podman diff`. <!-- ev: R10.16 R10.17 -->
+
+Thư mục của volume trên máy chủ (đừng sửa tay, hãy quản lý qua lệnh `volume`): <!-- ev: R10.21 R10.27 -->
+- Docker: ví dụ trong tài liệu là `/var/lib/docker/volumes/<tên>/_data`. <!-- ev: R10.21 -->
+- Podman rootless: `~/.local/share/containers/storage/volumes/<tên>/_data`, xem bằng `podman volume inspect <tên> --format '{{.Mountpoint}}'`. <!-- ev: R10.27 -->
+
+#### 1.2.3 Vòng Đời: Volume Sống Độc Lập Với Container
+
+Lớp ghi và volume khác nhau ở **thời điểm bị xóa**:
+
+| | `stop` / `restart` container | `rm` container | Ai xóa nó |
+| :--- | :--- | :--- | :--- |
+| Lớp ghi | Còn | **Mất** | Xóa container là mất ([6_1_4](<./6_1_4 Images Layers and Overlay Filesystem.md>)) |
+| Named volume | Còn | **Còn** <!-- ev: R10.20 --> | Chỉ khi bạn chạy `volume rm` / `volume prune` |
+| Anonymous volume | Còn | Còn, **trừ khi** dùng `--rm` (Docker) hoặc `podman rm -v` <!-- ev: R10.24 R10.28 --> | Theo container nếu dùng các cờ trên |
+
+Lưu ý: lớp ghi cũng **không** mất khi container chỉ dừng. Điểm khác biệt của volume là nội dung của nó **tồn tại ngoài vòng đời của bất kỳ container nào**. <!-- ev: R10.19 --> Vì vậy bạn có thể xóa container cũ, chạy container mới (ví dụ image database phiên bản mới hơn) và gắn lại đúng volume đó.
+
+- **Named volume**: bạn đặt tên (`-v pgdata:/var/lib/postgresql/data`), dễ tìm và dùng lại. <!-- ev: R10.9 -->
+- **Anonymous volume**: chỉ ghi đường dẫn đích (`-v /data`), runtime tự đặt một tên ngẫu nhiên. <!-- ev: R10.24 --> Rất khó dùng lại, nên hãy ưu tiên named volume cho dữ liệu cần giữ.
+
+#### 1.2.4 Hai Hành Vi Cần Biết Khi Mount
+
+1. **Volume rỗng mount vào thư mục image đã có file**: các file đó được **chép vào volume** theo mặc định. <!-- ev: R10.22 --> Ví dụ: mount volume mới vào thư mục cấu hình mặc định của image thì volume sẽ nhận sẵn bản cấu hình đó. Lab 4.1b kiểm chứng điều này trên Podman.
+2. **Volume đã có dữ liệu**: file sẵn có của image tại đường dẫn đó **bị che khuất** (vẫn nằm trong image, nhưng không nhìn thấy được). <!-- ev: R10.23 --> Bind mount luôn hành xử theo kiểu che khuất này, kể cả khi thư mục máy chủ rỗng.
+
+#### 1.2.5 Vì Sao Volume Được Ưu Tiên Hơn Bind Mount
+
+- **Runtime quản lý vị trí**: bạn dùng tên (`pgdata`) thay cho đường dẫn máy chủ, nên lệnh chạy được trên mọi máy. <!-- ev: R10.4 -->
+- **Chia sẻ**: một volume có thể mount vào **nhiều container cùng lúc**. <!-- ev: R10.25 -->
+- **Volume driver**: tách ứng dụng khỏi hệ thống lưu trữ bên dưới, ví dụ lưu dữ liệu lên cloud mà không phải sửa ứng dụng. <!-- ev: R10.26 --> Đây là tiền thân của ý tưởng PersistentVolume/StorageClass trong Kubernetes (6_4_6).
+- **Hiệu năng**: không đi qua storage driver. <!-- ev: R10.17 -->
+
 ### 1.3 Bind Mount Và Rủi Ro
 
 Bind mount gắn trực tiếp thư mục của máy chủ, rất tiện cho phát triển. Cái giá: **process trong container có thể tạo/sửa/xóa file hệ thống quan trọng trên máy chủ**. <!-- ev: R10.6 --> Đây là hệ quả bảo mật cần nhớ.
@@ -53,8 +103,8 @@ Podman còn có `--mount=type=...`; các loại hiện hỗ trợ theo trang `la
 ## 2. Ví Dụ Đời Sống Thực Tế Dễ Hiểu (Intuitive Real-World Analogies)
 
 **Thuê phòng khách sạn và kho đồ.**
-- **Lớp ghi của container = đồ để trong phòng khách sạn**: trả phòng (xóa container) là dọn sạch.
-- **Volume = gửi đồ ở kho riêng của khách sạn**: khách sạn quản lý, đồ còn đó khi bạn đổi phòng.
+- **Lớp ghi của container = đồ để trên bàn trong phòng khách sạn**: ra ngoài rồi về (stop/start) đồ vẫn còn, nhưng trả phòng (xóa container) là bị dọn sạch.
+- **Volume = tủ gửi đồ của khách sạn, có một "cửa thông" mở thẳng từ phòng bạn**: bạn mở ngăn kéo `/data` trong phòng, nhưng ngăn kéo đó thực chất là cửa thông sang tủ gửi đồ ở tầng hầm. Đồ cất vào **chưa bao giờ nằm trong phòng** (lớp ghi). Trả phòng thì tủ vẫn còn; nhận phòng mới thì khách sạn nối lại cửa thông vào đúng tủ đó. Khách sạn (runtime) giữ chìa khóa và chọn vị trí tủ; bạn chỉ cần nhớ **tên tủ** (`pgdata`). Nhiều phòng có thể nối chung vào một tủ (chia sẻ volume).
 - **Bind mount = bạn mở cửa cho khách sạn bước thẳng vào phòng của bạn ở nhà**: tiện, nhưng khách sạn (container) có thể sắp xếp lại, thậm chí vứt đồ ở nhà bạn.
 - **tmpfs = bảng trắng trong phòng**: viết nhanh, cuối ngày bị lau sạch, và chiếm không gian (bộ nhớ) của phòng.
 - **Rootless UID = bạn và khách sạn đánh số phòng khác nhau**: cùng một "phòng" nhưng tên trên cửa khác nhau nên đôi khi bạn không có chìa.
@@ -78,6 +128,15 @@ flowchart TB
     MB -. "ghi được vào file máy chủ" .-> HD
 ```
 
+**Đường đi của một lệnh ghi** (vì sao volume không nằm trong lớp ghi): <!-- ev: R10.16 R10.17 R10.19 -->
+```mermaid
+flowchart TD
+    W["Process ghi một file"] --> Q{"Đường dẫn nằm dưới<br/>mount point nào?"}
+    Q -->|"/root/b.txt<br/>(thuộc root fs)"| OV["overlay (storage driver)"]
+    OV --> UP["upperdir = lớp ghi<br/>mất khi rm container"]
+    Q -->|"/data/a.txt<br/>(dưới mount /data)"| VD["Thư mục volume trên máy chủ<br/>.../volumes/demo-vol/_data<br/>còn sau rm container"]
+```
+
 ---
 
 ## 4. Thực Hành (Hands-on)
@@ -94,6 +153,52 @@ podman run --rm -v mydata:/data docker.io/library/alpine sh -c 'echo giu-lai > /
 podman run --rm -v mydata:/data docker.io/library/alpine cat /data/f.txt   # dự đoán: giu-lai
 podman volume rm mydata
 ```
+
+### 4.1b Nhìn Tận Mắt: Volume Nằm Ngoài Lớp Ghi
+
+> ✅ **Đã chạy thật** (10-12-2026, Podman 5.8.9, Fedora 43, rootless, ổ btrfs). Output bên dưới là output thật, đã rút gọn.
+
+<!-- ev: R10.16 R10.19 R10.20 R10.22 R10.27 -->
+```bash
+podman volume create demo-vol
+podman run -d --name c1 -v demo-vol:/data docker.io/library/alpine sleep 300
+
+# Ghi 1 file vào volume, 1 file vào root fs (lớp ghi)
+podman exec c1 sh -c 'echo vol > /data/a.txt; echo layer > /root/b.txt'
+
+# (1) Lớp ghi đã thay đổi những gì?
+podman diff c1
+# A /data          <- chỉ là thư mục rỗng làm mount point, tạo trong lớp ghi
+# C /etc
+# C /root
+# A /root/b.txt    <- file ghi vào root fs: NẰM trong lớp ghi
+#                     /data/a.txt KHÔNG xuất hiện: nó không nằm trong lớp ghi
+
+# (2) "/" và "/data" là hai mount khác nhau
+podman exec c1 sh -c "grep -E ' / | /data ' /proc/mounts"
+# /dev/nvme0n1p5 /data btrfs rw,...          <- filesystem của máy chủ
+# overlay / overlay rw,...,lowerdir=...,upperdir=.../diff,...   <- image + lớp ghi
+
+# (3) File thật sự nằm trên máy chủ, ở thư mục của volume
+MP=$(podman volume inspect demo-vol --format '{{.Mountpoint}}')
+echo "$MP"         # ~/.local/share/containers/storage/volumes/demo-vol/_data
+cat "$MP/a.txt"    # vol
+
+# (4) Xóa container: lớp ghi (và /root/b.txt) mất, volume còn
+podman rm -f c1
+podman run --rm -v demo-vol:/data docker.io/library/alpine cat /data/a.txt   # vol
+
+# (5) Copy-up: volume RỖNG mount vào thư mục image đã có file -> nhận bản chép của các file đó
+podman run --rm -v fresh-vol:/etc/apk docker.io/library/alpine ls /etc/apk
+# arch  keys  protected_paths.d ...   <- nội dung mặc định của image đã được chép vào fresh-vol
+
+podman volume rm demo-vol fresh-vol
+```
+
+**Đọc kết quả**:
+- (1) và (2) là bằng chứng then chốt: `/data` **không phải** một thư mục của overlay, mà là một mount khác đè lên đường dẫn đó. Mọi thứ ghi dưới `/data` đi thẳng xuống filesystem máy chủ. <!-- ev: R10.17 -->
+- (4): xóa container chỉ xóa lớp ghi; volume là một đối tượng riêng, phải xóa bằng `podman volume rm`. <!-- ev: R10.20 R10.19 -->
+- `podman rm -f c1` có thể in cảnh báo `StopSignal SIGTERM failed ... resorting to SIGKILL`. Lý do: `sleep` chạy làm PID 1 và không xử lý SIGTERM (xem [6_1_8](<./6_1_8 Container Lifecycle PID 1 and Signals.md>)). Cảnh báo này không liên quan đến volume.
 
 ### 4.2 Bind Mount Và Quyền Sở Hữu (Rootless)
 
@@ -158,12 +263,12 @@ Volume: dữ liệu cần bền do runtime quản lý (cơ chế được ưu ti
 UID trong container khác UID trên máy chủ do user namespace. Dùng `--userns=keep-id`, tùy chọn volume `U`/`chown`, hoặc chỉnh quyền; trên SELinux thêm `:Z`.
 </details>
 
-### Câu Hỏi 3: Dữ liệu ghi vào filesystem của container (không mount gì) đi đâu khi `rm` container?
+### Câu Hỏi 3: Khi `rm` container, dữ liệu ghi vào root fs (không mount gì) và dữ liệu ghi vào volume đi đâu? "Volume là lớp ghi không bị xóa", đúng hay sai, chứng minh thế nào?
 
 <details>
 <summary>Đáp án</summary>
 
-Nằm ở lớp ghi của container nên bị xóa cùng container; image gốc không đổi.
+Dữ liệu ghi vào root fs nằm ở lớp ghi nên bị xóa cùng container; image gốc không đổi. Dữ liệu ghi vào volume vẫn còn, vì volume **không phải** lớp ghi. Nó là **một mount riêng** đè lên một đường dẫn trong container, và dữ liệu ghi thẳng vào thư mục của volume trên máy chủ, không qua storage driver. Chứng minh (lab 4.1b): `podman diff` không liệt kê file đã ghi vào volume; `/proc/mounts` cho thấy `/` là `overlay` còn mount point của volume là một filesystem khác; `podman volume inspect --format '{{.Mountpoint}}'` chỉ ra nơi file thực sự nằm.
 </details>
 
 ---
@@ -175,3 +280,7 @@ Nằm ở lớp ghi của container nên bị xóa cùng container; image gốc 
 - [Docker Docs — tmpfs mounts](https://docs.docker.com/engine/storage/tmpfs/) — tmpfs và giới hạn bộ nhớ.
 - [Docker Docs — Storage drivers](https://docs.docker.com/engine/storage/drivers/) — Lớp ghi của container.
 - [podman-run(1)](https://docs.podman.io/en/latest/markdown/podman-run.1.html) — `--volume`, `--mount`, `--tmpfs`, `--userns`, tùy chọn `U`, `z`/`Z`.
+- [Docker Docs — Volumes: Mounting a volume over existing data](https://docs.docker.com/engine/storage/volumes/#mounting-a-volume-over-existing-data) — Chép vào volume rỗng, che khuất khi volume đã có dữ liệu.
+- [Docker Docs — Volumes: Named and anonymous volumes](https://docs.docker.com/engine/storage/volumes/#named-and-anonymous-volumes) — Anonymous volume và cờ `--rm`.
+- [podman-volume-inspect(1)](https://docs.podman.io/en/latest/markdown/podman-volume-inspect.1.html) — Trường `Mountpoint` của volume.
+- [podman-rm(1)](https://docs.podman.io/en/latest/markdown/podman-rm.1.html) — `-v`/`--volumes` chỉ xóa anonymous volume.

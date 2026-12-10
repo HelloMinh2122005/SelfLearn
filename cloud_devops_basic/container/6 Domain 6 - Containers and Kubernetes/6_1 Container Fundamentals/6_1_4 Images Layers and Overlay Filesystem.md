@@ -21,6 +21,8 @@
 
 Layering dựa trên **content-addressable storage** và **union filesystem**. <!-- ev: R4.15 --> Manifest của image nêu *định danh theo nội dung* của các layer sẽ được giải nén thành filesystem chạy được. <!-- ev: R4.16 -->
 
+> 💡 **Bài đọc thêm chuyên sâu**: Chưa rõ "filesystem" là gì? Xem Linux quản lý file thế nào (dữ liệu, inode, tên, thư mục, hard link/symlink, mount, mount namespace) trong bài: [6_1_4_1 How Linux Manages Files](<./6_1_4_1 How Linux Manages Files.md>).
+
 ### 1.2 Container = Image + Một Lớp Ghi
 
 > Mục này nói về **filesystem** mà process container nhìn thấy. Container vẫn là *một process bị cô lập* (xem [6_1_1](<./6_1_1 Containers vs Virtual Machines.md>)); image chỉ là dữ liệu chỉ đọc, không tự "chạy". Cách process ra đời từ image: xem mục 1.6.
